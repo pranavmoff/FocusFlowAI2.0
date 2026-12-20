@@ -1,0 +1,287 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
+import { useRef, useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ChartReportSkeleton } from "@/components/PageSkeletons";
+import {
+  Download,
+  Image as ImageIcon,
+  Gift,
+  Flame,
+  GraduationCap,
+  Dumbbell,
+  TrendingUp,
+  Calendar,
+  Trophy,
+  Lock,
+} from "lucide-react";
+import { getWrapped } from "@/lib/growth.functions";
+import { downloadElementAsPng, downloadElementAsPdf, cardFilename } from "@/lib/downloads";
+import { formatCount, formatLongDate, pluralize } from "@/lib/format";
+import { getBrowserTimeZone } from "@/lib/date-utils";
+
+export const Route = createFileRoute("/_authenticated/wrapped")({
+  head: () => ({ meta: [{ title: "FocusFlow Wrapped | FocusFlow AI" }] }),
+  component: WrappedPage,
+});
+
+type Period = "month" | "quarter" | "year";
+
+function WrappedPage() {
+  const [period, setPeriod] = useState<Period>("year");
+  const fn = useServerFn(getWrapped);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const tz = getBrowserTimeZone();
+  const q = useMutation({
+    mutationFn: (p: Period) => fn({ data: { period: p, timezone: tz } }),
+  });
+
+  // Trigger first load
+  if (q.isIdle) q.mutate(period);
+
+  const data = q.data;
+
+  function switchPeriod(p: Period) {
+    setPeriod(p);
+    q.mutate(p);
+  }
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-6 pb-24">
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs uppercase tracking-widest text-primary">FocusFlow Wrapped</p>
+          <h1 className="font-display text-3xl font-semibold">Your productivity story</h1>
+          <p className="mt-1 text-sm text-muted-foreground">A shareable summary of your growth.</p>
+        </div>
+        <Tabs value={period} onValueChange={(v) => switchPeriod(v as Period)}>
+          <TabsList>
+            <TabsTrigger value="month">Monthly</TabsTrigger>
+            <TabsTrigger value="quarter">Quarterly</TabsTrigger>
+            <TabsTrigger value="year">Annual</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </header>
+
+      {q.isPending && <ChartReportSkeleton />}
+      {q.error && <p className="text-sm text-destructive">Couldn't load Wrapped.</p>}
+
+      {data && "insufficient" in data && data.insufficient && (
+        <Card className="glass border-primary/20">
+          <CardContent className="space-y-5 p-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex items-start gap-3">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-surface-strong text-primary">
+                  <Lock className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h2 className="font-display text-xl font-semibold">
+                    FocusFlow Wrapped unlocks at {formatCount(data.requiredDays, "active day")}
+                  </h2>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Log {formatCount(Math.max(0, data.requiredDays - data.daysActive), "more day")}{" "}
+                    in this window to unlock your personalized Wrapped summary, best focus day, and
+                    shareable PNG/PDF exports.
+                  </p>
+                </div>
+              </div>
+              <Link
+                to="/log"
+                className="shrink-0 self-start rounded-lg bg-gradient-primary px-5 py-2 text-xs font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+              >
+                Log activity
+              </Link>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="uppercase tracking-widest text-muted-foreground">
+                  Collection progress
+                </span>
+                <span className="font-medium tabular-nums">
+                  {data.daysActive} / {data.requiredDays}{" "}
+                  {pluralize(data.requiredDays, "Day", "Days")} Collected
+                </span>
+              </div>
+              <Progress
+                value={Math.min(
+                  100,
+                  Math.round((data.daysActive / Math.max(1, data.requiredDays)) * 100),
+                )}
+              />
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {data && !("insufficient" in data && data.insufficient) && (
+        <>
+          <div
+            ref={cardRef}
+            className="relative overflow-hidden rounded-2xl border border-[#342C40] p-8 text-[#F4EFFB]"
+            style={{
+              background: "linear-gradient(145deg, #262033 0%, #171321 55%, #100D18 100%)",
+            }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="grid h-10 w-10 place-items-center rounded-xl border border-[#9B83B9]/40 bg-[#49375F] text-[#C3A9D9]">
+                <Gift className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C3A9D9]">
+                  Your{" "}
+                  {period === "year" ? "Annual" : period === "quarter" ? "Quarterly" : "Monthly"}{" "}
+                  Wrapped
+                </p>
+                <p className="font-display text-2xl font-semibold text-[#F4EFFB]">FocusFlow AI</p>
+              </div>
+            </div>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <BigStat
+                icon={GraduationCap}
+                label="Learning hours"
+                value={`${data.totals!.learningHours}h`}
+                tone="primary"
+              />
+              <BigStat
+                icon={Dumbbell}
+                label="Fitness hours"
+                value={`${data.totals!.fitnessHours}h`}
+                tone="accent"
+              />
+              <BigStat
+                icon={Flame}
+                label="Longest streak"
+                value={formatCount(data.longestStreak, "day")}
+              />
+              <BigStat
+                icon={Trophy}
+                label="Highest score"
+                value={`${data.highestScore}`}
+                tone="primary"
+              />
+            </div>
+
+            <div className="mt-6 grid gap-3 md:grid-cols-2">
+              <InfoTile
+                label="Most productive day"
+                value={
+                  data.bestDay!.date ? formatLongDate(data.bestDay!.date) : "Log more to unlock"
+                }
+              />
+              {data.bestMonth && (
+                <InfoTile
+                  label="Most productive month"
+                  value={`${data.bestMonth.label} (${data.bestMonth.hours}h)`}
+                />
+              )}
+              <InfoTile label="Most common DNA" value={data.persona ?? "—"} />
+              <InfoTile
+                label="Active days in window"
+                value={`${data.daysActive} / ${data.totalPeriodDays} (${data.activeDayPct}%)`}
+              />
+              <InfoTile
+                label="FocusFlow score growth"
+                value={`${data.growth!.scoreFrom} → ${data.growth!.scoreTo}`}
+                tone={data.growth!.scoreDelta >= 0 ? "good" : "warn"}
+              />
+            </div>
+
+            <div className="mt-6 flex items-center justify-between rounded-xl border border-[#342C40] bg-[#1C1727]/80 p-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#898093]">
+                  Consistency growth
+                </p>
+                <p className="mt-1 font-display text-2xl font-semibold tabular-nums text-[#F4EFFB]">
+                  {data.growth!.consistencyFrom}% → {data.growth!.consistencyTo}%
+                </p>
+              </div>
+              <TrendingUp className="h-6 w-6 text-[#C3A9D9]" />
+            </div>
+
+            <p className="mt-6 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-[#898093]">
+              focusflow.ai · Productivity intelligence
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              onClick={() =>
+                cardRef.current &&
+                downloadElementAsPng(
+                  cardRef.current,
+                  cardFilename("Wrapped", `${period}_${new Date().getFullYear()}`),
+                )
+              }
+            >
+              <ImageIcon className="mr-2 h-4 w-4" /> Download PNG
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() =>
+                cardRef.current &&
+                downloadElementAsPdf(
+                  cardRef.current,
+                  cardFilename("Wrapped", `${period}_${new Date().getFullYear()}`, "pdf"),
+                )
+              }
+            >
+              <Download className="mr-2 h-4 w-4" /> Download PDF
+            </Button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function BigStat({
+  icon: Icon,
+  label,
+  value,
+  tone,
+}: {
+  icon: any;
+  label: string;
+  value: string;
+  tone?: "primary" | "accent";
+}) {
+  const c =
+    tone === "primary" ? "text-[#C3A9D9]" : tone === "accent" ? "text-[#9B83B9]" : "text-[#F4EFFB]";
+  return (
+    <Card className="border-[#342C40] bg-[#1C1727]/90 text-[#F4EFFB] shadow-none">
+      <CardContent className="p-5">
+        <Icon className={`h-5 w-5 ${c}`} />
+        <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#898093]">
+          {label}
+        </p>
+        <p className={`mt-1 font-display text-3xl font-semibold tabular-nums ${c}`}>{value}</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function InfoTile({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: string;
+  tone?: "good" | "warn";
+}) {
+  const cls =
+    tone === "good" ? "text-[#C3A9D9]" : tone === "warn" ? "text-[#D4B07C]" : "text-[#F4EFFB]";
+  return (
+    <div className="rounded-xl border border-[#342C40] bg-[#1C1727]/75 p-4">
+      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#898093]">{label}</p>
+      <p className={`mt-1 font-display text-lg tabular-nums ${cls}`}>{value}</p>
+    </div>
+  );
+}

@@ -1,0 +1,441 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * FocusFlow AI 2.0 — Dark Violet Luxury Intelligence design system.
+ * Restrained plum & deep-violet foundation, muted lavender accents,
+ * crisp layered surfaces, and intentional typography across dark & light modes.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-deep: var(--surface-deep);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-lavender-muted: var(--lavender-muted);
+  --color-violet-deep: var(--violet-deep);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-divider: var(--divider);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Manrope Fallback", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Primary design reference: Dark Theme — Midnight Plum & Violet */
+:root,
+.dark {
+  color-scheme: dark;
+  --radius: 0.75rem;
+
+  /* Core backgrounds & layered surfaces */
+  --background: #100d18;
+  --background-secondary: #171321;
+  --surface: #1c1727;
+  --surface-strong: #262033;
+  --surface-deep: #30253f;
+
+  --card: #1c1727;
+  --card-foreground: #f4effb;
+  --popover: #262033;
+  --popover-foreground: #f4effb;
+
+  /* Typography */
+  --foreground: #f4effb;
+  --foreground-secondary: #b9aec9;
+  --muted-foreground: #898093;
+
+  /* Accents — restrained lavender & orchid on deep violet */
+  --primary: #9b83b9;
+  --primary-foreground: #100d18;
+  --primary-glow: #c3a9d9;
+
+  --secondary: #262033;
+  --secondary-foreground: #f4effb;
+
+  --muted: #171321;
+
+  --accent: #c3a9d9;
+  --accent-foreground: #100d18;
+  --lavender-muted: #79658f;
+  --violet-deep: #49375f;
+
+  /* Semantic states — muted & harmonized with dark plum */
+  --destructive: #d97b84;
+  --destructive-foreground: #100d18;
+  --success: #b5a1c9;
+  --warning: #d4b07c;
+  --info: #93a0c9;
+
+  /* Borders & subtle dividers */
+  --border: #342c40;
+  --divider: #2b2535;
+  --input: #342c40;
+  --ring: color-mix(in oklab, #9b83b9 55%, transparent);
+
+  /* Theme-aware chart palette (restrained violet / orchid / slate / amber) */
+  --chart-1: #9b83b9;
+  --chart-2: #c3a9d9;
+  --chart-3: #79658f;
+  --chart-4: #d4b07c;
+  --chart-5: #b86f7c;
+  --chart-neutral: #6b6178;
+  --chart-grid: rgba(244, 239, 251, 0.06);
+  --chart-axis: #898093;
+  --chart-tooltip-bg: #262033;
+  --chart-tooltip-border: #342c40;
+
+  /* Sidebar */
+  --sidebar: #171321;
+  --sidebar-foreground: #b9aec9;
+  --sidebar-primary: #9b83b9;
+  --sidebar-primary-foreground: #100d18;
+  --sidebar-accent: #262033;
+  --sidebar-accent-foreground: #f4effb;
+  --sidebar-border: #2b2535;
+  --sidebar-ring: color-mix(in oklab, #9b83b9 55%, transparent);
+
+  /* Tonal gradients & restrained elevation */
+  --gradient-primary: linear-gradient(135deg, #c3a9d9 0%, #9b83b9 100%);
+  --gradient-button: linear-gradient(180deg, #a68fc4 0%, #8b73a9 100%);
+  --gradient-surface: linear-gradient(180deg, #1c1727 0%, #171321 100%);
+  --gradient-card-export: linear-gradient(145deg, #262033 0%, #171321 55%, #100d18 100%);
+  --gradient-aurora:
+    radial-gradient(65% 50% at 50% -10%, rgba(73, 55, 95, 0.28), transparent 70%),
+    radial-gradient(40% 45% at 88% 12%, rgba(121, 101, 143, 0.12), transparent 70%);
+  --shadow-glow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -14px rgba(155, 131, 185, 0.38);
+  --shadow-card: 0 1px 0 rgba(244, 239, 251, 0.03) inset, 0 12px 32px -20px rgba(0, 0, 0, 0.72);
+  --shadow-elevated: 0 18px 42px -24px rgba(0, 0, 0, 0.85);
+
+  /* Browser chrome */
+  --scrollbar-track: #171321;
+  --scrollbar-thumb: #342c40;
+  --selection-bg: rgba(155, 131, 185, 0.32);
+  --selection-fg: #f4effb;
+}
+
+/* Light Theme — Warm Ivory & Muted Lavender */
+.light {
+  color-scheme: light;
+
+  /* Core backgrounds & layered surfaces */
+  --background: #f4f0f7;
+  --background-secondary: #faf8fc;
+  --surface: #ffffff;
+  --surface-strong: #ede6f2;
+  --surface-deep: #e8e0ee;
+
+  --card: #ffffff;
+  --card-foreground: #30263b;
+  --popover: #ffffff;
+  --popover-foreground: #30263b;
+
+  /* Typography */
+  --foreground: #30263b;
+  --foreground-secondary: #756a80;
+  --muted-foreground: #756a80;
+
+  /* Accents */
+  --primary: #79618e;
+  --primary-foreground: #faf8fc;
+  --primary-glow: #9277a9;
+
+  --secondary: #ede6f2;
+  --secondary-foreground: #30263b;
+
+  --muted: #e8e0ee;
+
+  --accent: #9277a9;
+  --accent-foreground: #faf8fc;
+  --lavender-muted: #b5a1c5;
+  --violet-deep: #49375f;
+
+  /* Semantic states — accessible on ivory/white */
+  --destructive: #a34353;
+  --destructive-foreground: #faf8fc;
+  --success: #5d4b75;
+  --warning: #8f6329;
+  --info: #4b5d88;
+
+  /* Borders & subtle dividers */
+  --border: #ddd3e5;
+  --divider: #e7e0eb;
+  --input: #ddd3e5;
+  --ring: color-mix(in oklab, #79618e 50%, transparent);
+
+  /* Theme-aware chart palette */
+  --chart-1: #79618e;
+  --chart-2: #9277a9;
+  --chart-3: #b5a1c5;
+  --chart-4: #b58342;
+  --chart-5: #a34f60;
+  --chart-neutral: #91869b;
+  --chart-grid: rgba(48, 38, 59, 0.08);
+  --chart-axis: #756a80;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #ddd3e5;
+
+  /* Sidebar */
+  --sidebar: #faf8fc;
+  --sidebar-foreground: #756a80;
+  --sidebar-primary: #79618e;
+  --sidebar-primary-foreground: #faf8fc;
+  --sidebar-accent: #ede6f2;
+  --sidebar-accent-foreground: #30263b;
+  --sidebar-border: #e7e0eb;
+  --sidebar-ring: color-mix(in oklab, #79618e 50%, transparent);
+
+  /* Tonal gradients & restrained elevation */
+  --gradient-primary: linear-gradient(135deg, #49375f 0%, #79618e 100%);
+  --gradient-button: linear-gradient(180deg, #816996 0%, #6d5582 100%);
+  --gradient-surface: linear-gradient(180deg, #ffffff 0%, #faf8fc 100%);
+  --gradient-card-export: linear-gradient(145deg, #30253f 0%, #1c1727 55%, #100d18 100%);
+  --gradient-aurora:
+    radial-gradient(65% 50% at 50% -10%, rgba(181, 161, 197, 0.22), transparent 70%),
+    radial-gradient(40% 40% at 88% 12%, rgba(146, 119, 169, 0.1), transparent 70%);
+  --shadow-glow: 0 1px 2px rgba(48, 38, 59, 0.12), 0 6px 18px -10px rgba(73, 55, 95, 0.28);
+  --shadow-card: 0 1px 2px rgba(48, 38, 59, 0.04), 0 8px 24px -18px rgba(48, 38, 59, 0.14);
+  --shadow-elevated: 0 16px 36px -22px rgba(48, 38, 59, 0.2);
+
+  /* Browser chrome */
+  --scrollbar-track: #f4f0f7;
+  --scrollbar-thumb: #cbc0d6;
+  --selection-bg: rgba(121, 97, 142, 0.22);
+  --selection-fg: #30263b;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Segoe UI"), local("Roboto");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial"), local("Segoe UI"), local("Roboto");
+  size-adjust: 102%;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    accent-color: var(--primary);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    @supports (scrollbar-gutter: stable) {
+      scrollbar-gutter: stable;
+    }
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-image: var(--gradient-aurora);
+    background-repeat: no-repeat;
+    background-size: 100% 720px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Refined layered surface utilities (replacing heavy glassmorphism) */
+@utility glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+@utility glass-strong {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-elevated);
+}
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-primary {
+  background: var(--gradient-button);
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility surface-subtle {
+  background: var(--background-secondary);
+  border: 1px solid var(--divider);
+}
+
+@utility surface-elevated {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 28%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 18px 2px color-mix(in oklab, var(--primary) 16%, transparent);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@utility animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

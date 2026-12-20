@@ -1,0 +1,21 @@
+{
+  "name": "FocusFlow AI",
+  "short_name": "FocusFlow",
+  "description": "Structured daily activity tracking, focus analytics, and grounded AI coaching.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#100D18",
+  "theme_color": "#9B83B9",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
