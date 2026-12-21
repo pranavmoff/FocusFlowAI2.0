@@ -12,7 +12,9 @@ dist/
 # Environment variables & secrets (NEVER commit real credentials)
 .env
 .env.*
+local.env
 !.env.example
+supabase/.temp/
 
 # Logs & temporary files
 *.log

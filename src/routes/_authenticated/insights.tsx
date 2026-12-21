@@ -253,12 +253,7 @@ function ReportView({ data, period }: { data: any; period: Period }) {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
-                <XAxis
-                  dataKey="label"
-                  stroke="var(--chart-axis)"
-                  fontSize={11}
-                  minTickGap={16}
-                />
+                <XAxis dataKey="label" stroke="var(--chart-axis)" fontSize={11} minTickGap={16} />
                 <YAxis stroke="var(--chart-axis)" fontSize={11} unit="h" width={42} />
                 <Tooltip
                   contentStyle={{
@@ -418,10 +413,7 @@ function ReportView({ data, period }: { data: any; period: Period }) {
                 />
                 <Bar dataKey="hours" radius={[0, 6, 6, 0]} maxBarSize={32} minPointSize={4}>
                   {topActivities.map((a: any, i: number) => (
-                    <Cell
-                      key={i}
-                      fill={a.productive ? "var(--chart-1)" : "var(--chart-5)"}
-                    />
+                    <Cell key={i} fill={a.productive ? "var(--chart-1)" : "var(--chart-5)"} />
                   ))}
                 </Bar>
               </BarChart>

@@ -598,12 +598,12 @@ function Landing() {
                   For bug reports, feature feedback, or account inquiries, visit the project
                   repository at{" "}
                   <a
-                    href="https://github.com/pranavmoff/FocusFlow2.0"
+                    href="https://github.com/pranavmoff/FocusFlowAI2.0"
                     target="_blank"
                     rel="noreferrer"
                     className="text-primary underline underline-offset-2"
                   >
-                    github.com/pranavmoff/FocusFlow2.0
+                    github.com/pranavmoff/FocusFlowAI2.0
                   </a>
                   .
                 </p>

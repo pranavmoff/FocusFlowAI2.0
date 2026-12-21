@@ -300,8 +300,8 @@ function GoalsPage() {
             <Target className="mx-auto h-8 w-8 text-primary" />
             <p className="mt-3 font-display text-base">No active goals yet</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Set a daily or weekly time target and track progress automatically as you log
-              matching activities.
+              Set a daily or weekly time target and track progress automatically as you log matching
+              activities.
             </p>
             <button
               type="button"
