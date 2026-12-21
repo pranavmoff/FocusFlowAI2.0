@@ -32,7 +32,7 @@ export function HoursMinutesInput({
     onChange({ hours, minutes: n });
   }
   const baseInput =
-    "w-full rounded-lg border border-border bg-background-secondary px-3 py-2.5 text-center font-mono text-sm tabular-nums text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-ring";
+    "w-full rounded-xl border border-border bg-surface/60 px-3 py-3 text-center text-sm tabular-nums outline-none focus:border-primary focus:ring-2 focus:ring-ring";
   return (
     <div className={`flex items-center gap-2 ${className ?? ""}`}>
       <div className="flex-1">

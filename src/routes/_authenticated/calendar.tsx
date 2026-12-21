@@ -21,10 +21,10 @@ export const Route = createFileRoute("/_authenticated/calendar")({
 });
 
 function bandColor(b: string | undefined) {
-  if (b === "high") return "bg-primary/20 border-primary/50 text-foreground";
-  if (b === "mid") return "bg-warning/15 border-warning/40 text-foreground";
-  if (b === "low") return "bg-destructive/15 border-destructive/35 text-foreground";
-  return "bg-background-secondary border-divider text-muted-foreground";
+  if (b === "high") return "bg-emerald-500/20 border-emerald-400/40";
+  if (b === "mid") return "bg-yellow-500/20 border-yellow-400/40";
+  if (b === "low") return "bg-red-500/15 border-red-400/30";
+  return "bg-surface/40 border-border";
 }
 
 function CalendarPage() {
@@ -129,7 +129,7 @@ function CalendarPage() {
             </div>
             <Link
               to="/log"
-              className="shrink-0 self-start rounded-lg bg-gradient-primary px-4 py-1.5 text-xs font-medium text-primary-foreground shadow-glow transition hover:opacity-95 sm:self-center"
+              className="shrink-0 self-start rounded-full bg-gradient-primary px-4 py-1.5 text-xs font-medium text-primary-foreground shadow-glow sm:self-center"
             >
               Log activity
             </Link>
@@ -189,14 +189,13 @@ function CalendarPage() {
         )}
         <div className="mt-4 flex flex-wrap gap-3 text-[10px] text-muted-foreground">
           <span className="inline-flex items-center gap-1">
-            <span className="h-3 w-3 rounded border border-primary/50 bg-primary/25" /> High (≥70)
+            <span className="h-3 w-3 rounded bg-emerald-500/40" /> High (≥70)
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-3 w-3 rounded border border-warning/40 bg-warning/25" /> Mid (40-69)
+            <span className="h-3 w-3 rounded bg-yellow-500/40" /> Mid (40-69)
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-3 w-3 rounded border border-destructive/40 bg-destructive/25" /> Low
-            (&lt;40)
+            <span className="h-3 w-3 rounded bg-red-500/40" /> Low (&lt;40)
           </span>
           <span>•a=activities · h=habits · t=tasks · colored dot=emotion</span>
         </div>

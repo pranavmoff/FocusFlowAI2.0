@@ -32,81 +32,81 @@ const EMOTIONS = [
     key: "happy",
     emoji: "😀",
     label: "Happy",
-    bg: "bg-surface",
-    border: "border-border hover:border-warning/60",
-    card: "from-[#3a2d4c] to-[#262033]",
+    bg: "bg-yellow-500/30",
+    border: "border-yellow-400/60",
+    card: "from-yellow-400 to-amber-300",
   },
   {
     key: "calm",
     emoji: "😌",
     label: "Calm",
-    bg: "bg-surface",
-    border: "border-border hover:border-primary/60",
-    card: "from-[#2d2540] to-[#1c1727]",
+    bg: "bg-blue-500/30",
+    border: "border-blue-400/60",
+    card: "from-blue-400 to-sky-300",
   },
   {
     key: "excited",
     emoji: "🤩",
     label: "Excited",
-    bg: "bg-surface",
-    border: "border-border hover:border-accent/60",
-    card: "from-[#3b2c4e] to-[#262033]",
+    bg: "bg-orange-500/30",
+    border: "border-orange-400/60",
+    card: "from-orange-400 to-amber-300",
   },
   {
     key: "sad",
     emoji: "😔",
     label: "Sad",
-    bg: "bg-surface",
-    border: "border-border hover:border-lavender-muted/70",
-    card: "from-[#2a2236] to-[#171321]",
+    bg: "bg-purple-500/30",
+    border: "border-purple-400/60",
+    card: "from-purple-400 to-violet-300",
   },
   {
     key: "angry",
     emoji: "😡",
     label: "Angry",
-    bg: "bg-surface",
-    border: "border-border hover:border-destructive/60",
-    card: "from-[#3f2532] to-[#261a24]",
+    bg: "bg-red-500/30",
+    border: "border-red-400/60",
+    card: "from-red-400 to-rose-300",
   },
   {
     key: "anxious",
     emoji: "😰",
     label: "Anxious",
-    bg: "bg-surface",
-    border: "border-border hover:border-info/60",
-    card: "from-[#28243a] to-[#1c1727]",
+    bg: "bg-teal-500/30",
+    border: "border-teal-400/60",
+    card: "from-teal-400 to-cyan-300",
   },
   {
     key: "tired",
     emoji: "😴",
     label: "Tired",
-    bg: "bg-surface",
-    border: "border-border hover:border-muted-foreground/60",
-    card: "from-[#26212f] to-[#171321]",
+    bg: "bg-slate-500/30",
+    border: "border-slate-400/60",
+    card: "from-slate-400 to-zinc-300",
   },
   {
     key: "frustrated",
     emoji: "😞",
     label: "Frustrated",
-    bg: "bg-surface",
-    border: "border-border hover:border-destructive/60",
-    card: "from-[#3a2634] to-[#221926]",
+    bg: "bg-rose-500/30",
+    border: "border-rose-400/60",
+    card: "from-rose-400 to-pink-300",
   },
   {
     key: "grateful",
     emoji: "❤️",
     label: "Grateful",
-    bg: "bg-surface",
-    border: "border-border hover:border-accent/60",
-    card: "from-[#3c2b48] to-[#262033]",
+    bg: "bg-pink-500/30",
+    border: "border-pink-400/60",
+    card: "from-pink-400 to-rose-300",
   },
   {
     key: "confident",
     emoji: "😎",
     label: "Confident",
-    bg: "bg-surface",
-    border: "border-border hover:border-primary/60",
-    card: "from-[#342848] to-[#221b30]",
+    bg: "bg-emerald-500/30",
+    border: "border-emerald-400/60",
+    card: "from-emerald-400 to-teal-300",
   },
 ] as const;
 
@@ -188,10 +188,13 @@ function EmotionsPage() {
         </p>
       </div>
 
-      <div className="glass rounded-xl border border-primary/25 bg-surface-strong/60 p-4">
+      <div className="glass rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4">
         <div className="flex items-start gap-3">
-          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-          <p className="text-xs leading-relaxed text-foreground-secondary">
+          <Lock
+            className="mt-0.5 h-4 w-4 text-emerald-600 dark:text-emerald-400"
+            aria-hidden="true"
+          />
+          <p className="text-xs text-emerald-900 dark:text-emerald-100/90">
             Your journal entries are private and encrypted. FocusFlow AI does not analyze or store
             the content of your notes for productivity scoring.
           </p>
@@ -207,12 +210,12 @@ function EmotionsPage() {
               setActive(em);
               setNote("");
             }}
-            className={`group flex cursor-pointer flex-col items-center gap-2 rounded-xl border ${em.border} ${em.bg} p-4 shadow-xs transition hover:bg-surface-strong`}
+            className={`group flex flex-col items-center gap-2 rounded-2xl border ${em.border} ${em.bg} p-4 backdrop-blur transition hover:scale-105`}
           >
             <span className="text-3xl" aria-hidden="true">
               {em.emoji}
             </span>
-            <span className="text-xs font-medium text-foreground">{em.label}</span>
+            <span className="text-xs font-medium">{em.label}</span>
           </button>
         ))}
       </div>
@@ -314,21 +317,21 @@ function EmotionsPage() {
       {/* Note modal */}
       <Dialog open={Boolean(active)} onOpenChange={(open) => !open && !saving && setActive(null)}>
         <DialogContent
-          className={`max-w-md rounded-2xl border border-border bg-gradient-to-br ${active?.card ?? ""} text-[#F4EFFB] shadow-2xl`}
+          className={`max-w-md rounded-3xl border-0 bg-gradient-to-br ${active?.card ?? ""} text-slate-900 shadow-2xl`}
         >
           <DialogHeader className="items-center text-center sm:text-center">
             <span className="text-5xl" aria-hidden="true">
               {active?.emoji}
             </span>
-            <DialogTitle className="font-display text-xl font-semibold text-[#F4EFFB]">
+            <DialogTitle className="font-display text-xl font-semibold text-slate-900">
               {active?.label}
             </DialogTitle>
-            <DialogDescription className="text-xs text-[#B9AEC9]">
+            <DialogDescription className="text-xs text-slate-700">
               Private and server-encrypted reflection note
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-1.5">
-            <Label htmlFor="emotion-note-input" className="text-xs font-medium text-[#B9AEC9]">
+            <Label htmlFor="emotion-note-input" className="text-xs font-medium text-slate-800">
               Reflection note (optional)
             </Label>
             <textarea
@@ -339,7 +342,7 @@ function EmotionsPage() {
               onChange={(e) => setNote(e.target.value)}
               maxLength={2000}
               placeholder="Why do you feel this way? (optional, private and encrypted)"
-              className="h-32 w-full resize-y rounded-xl border border-[#342C40] bg-[#100D18]/75 p-3 text-sm text-[#F4EFFB] placeholder:text-[#898093] focus:border-[#9B83B9] focus:outline-none focus:ring-2 focus:ring-[#9B83B9]/50"
+              className="h-32 w-full resize-none rounded-2xl border-0 bg-white/75 p-3 text-sm text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-slate-900"
             />
           </div>
           <div className="flex gap-2 pt-1">
@@ -347,7 +350,7 @@ function EmotionsPage() {
               type="button"
               onClick={() => setActive(null)}
               disabled={saving}
-              className="flex-1 cursor-pointer rounded-lg border border-[#342C40] bg-[#1C1727]/80 py-2 text-sm font-medium text-[#F4EFFB] transition hover:bg-[#30253F]"
+              className="flex-1 rounded-full bg-white/40 py-2 text-sm font-medium text-slate-900 transition hover:bg-white/60"
             >
               Cancel
             </button>
@@ -355,7 +358,7 @@ function EmotionsPage() {
               type="button"
               onClick={save}
               disabled={saving}
-              className="flex-1 cursor-pointer rounded-lg bg-[#9B83B9] py-2 text-sm font-medium text-[#100D18] transition hover:bg-[#C3A9D9] disabled:opacity-60"
+              className="flex-1 rounded-full bg-slate-900 py-2 text-sm font-medium text-white transition hover:bg-slate-800 disabled:opacity-60"
             >
               {saving ? <Loader2 className="mx-auto h-4 w-4 animate-spin" /> : "Save"}
             </button>

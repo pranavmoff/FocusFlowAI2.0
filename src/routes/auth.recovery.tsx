@@ -186,36 +186,32 @@ function AuthRecoveryPage() {
   return (
     <main className="grid min-h-screen place-items-center px-4">
       <div className="w-full max-w-md">
-        <Link to="/" className="mb-8 flex items-center justify-center gap-2.5">
-          <div className="grid h-10 w-10 place-items-center rounded-xl border border-primary/35 bg-violet-deep/80 text-accent shadow-glow">
-            <Brain className="h-5 w-5" />
+        <Link to="/" className="mb-8 flex items-center justify-center gap-2">
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary shadow-glow">
+            <Brain className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="font-display text-xl font-semibold tracking-tight text-foreground">
+          <span className="font-display text-xl font-semibold">
             FocusFlow<span className="text-primary"> AI</span>
           </span>
         </Link>
 
-        <div className="glass-strong rounded-2xl p-8">
+        <div className="glass-strong rounded-3xl p-8">
           {checkingSession ? (
             <div className="py-8 text-center">
               <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
-              <p className="mt-3 text-sm text-foreground-secondary">
-                Verifying password reset link…
-              </p>
+              <p className="mt-3 text-sm text-muted-foreground">Verifying password reset link…</p>
             </div>
           ) : hasSession === false ? (
             <div className="text-center">
-              <h1 className="font-display text-lg font-semibold text-foreground">
-                Link invalid or expired
-              </h1>
-              <p className="mt-2 text-sm text-foreground-secondary">
+              <h1 className="text-lg font-semibold">Link invalid or expired</h1>
+              <p className="mt-2 text-sm text-muted-foreground">
                 {errorMessage ||
                   "This reset link is missing or incomplete. It may have already been used, or the address may have been copied incorrectly."}
               </p>
               <Link
                 to="/auth"
                 search={{ mode: "forgot" }}
-                className="mt-6 block w-full rounded-lg bg-gradient-primary py-3 text-center text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+                className="mt-6 block w-full rounded-full bg-gradient-primary py-3 text-center font-medium text-primary-foreground shadow-glow"
               >
                 Request a new reset link
               </Link>
@@ -229,16 +225,14 @@ function AuthRecoveryPage() {
             </div>
           ) : (
             <>
-              <h1 className="text-center font-display text-xl font-semibold text-foreground">
-                Reset Password
-              </h1>
-              <p className="mt-1.5 text-center text-sm text-foreground-secondary">
+              <h1 className="text-xl font-semibold text-center">Reset Password</h1>
+              <p className="mt-1.5 text-center text-sm text-muted-foreground">
                 Enter your new password below to update your account.
               </p>
 
               <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                 <div>
-                  <label className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  <label className="block mb-1.5 text-xs font-medium uppercase tracking-widest text-muted-foreground">
                     New Password
                   </label>
                   <input
@@ -248,7 +242,7 @@ function AuthRecoveryPage() {
                     placeholder="••••••••"
                     required
                     minLength={8}
-                    className="w-full rounded-lg border border-border bg-background-secondary px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring"
+                    className="w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-ring"
                   />
                   {passwordError && (
                     <p className="mt-1.5 text-xs text-destructive">{passwordError}</p>
@@ -256,7 +250,7 @@ function AuthRecoveryPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  <label className="block mb-1.5 text-xs font-medium uppercase tracking-widest text-muted-foreground">
                     Confirm Password
                   </label>
                   <input
@@ -266,7 +260,7 @@ function AuthRecoveryPage() {
                     placeholder="••••••••"
                     required
                     minLength={8}
-                    className="w-full rounded-lg border border-border bg-background-secondary px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring"
+                    className="w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-ring"
                   />
                   {matchError && <p className="mt-1.5 text-xs text-destructive">{matchError}</p>}
                 </div>
@@ -280,7 +274,7 @@ function AuthRecoveryPage() {
                 <button
                   type="submit"
                   disabled={!isFormValid || loading}
-                  className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-primary py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-full bg-gradient-primary py-3 font-medium text-primary-foreground shadow-glow disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center justify-center gap-2 mt-6"
                 >
                   {loading ? (
                     <>

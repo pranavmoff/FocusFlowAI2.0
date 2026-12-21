@@ -473,7 +473,7 @@ function ProfilePage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-0.5">
+          <div>
             <p className="text-sm font-medium text-foreground">Export personal data</p>
             <p className="text-xs text-muted-foreground">
               Includes all records protected by your Row Level Security policy.

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Brain,
-  FileBarChart2,
+  Sparkles,
   Target,
   Zap,
   LineChart,
@@ -12,11 +12,8 @@ import {
   Download,
   ArrowRight,
   CheckCircle2,
-  Sun,
-  Moon,
 } from "lucide-react";
 import { CANONICAL_SITE_URL } from "@/lib/site-url";
-import { useTheme } from "@/hooks/use-theme";
 import {
   Dialog,
   DialogContent,
@@ -28,16 +25,16 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FocusFlow AI | Productivity Intelligence Platform" },
+      { title: "FocusFlow AI | Personal Growth Intelligence Platform" },
       {
         name: "description",
         content:
-          "Log daily activities, track focus scores, build your Productivity DNA, and review progress with grounded AI coaching.",
+          "Log your day, get an AI productivity score, build your Productivity DNA, and track personal growth with AI-powered insights.",
       },
-      { property: "og:title", content: "FocusFlow AI | Productivity Intelligence Platform" },
+      { property: "og:title", content: "FocusFlow AI | Personal Growth Intelligence Platform" },
       {
         property: "og:description",
-        content: "Structured daily tracking, transparent focus scoring, and grounded AI coaching.",
+        content: "Transform daily activities into actionable personal growth intelligence.",
       },
       { property: "og:url", content: CANONICAL_SITE_URL },
       { property: "og:image", content: `${CANONICAL_SITE_URL}/og-image.png` },
@@ -132,33 +129,33 @@ function Reveal({
 const FEATURES = [
   {
     icon: Zap,
-    title: "Fast daily logging",
-    desc: "Record activity name, duration, and date with automatic 24-hour validation. Saving works instantly without waiting on AI.",
+    title: "One-tap logging",
+    desc: "Log activity name, duration, and date with automatic 24-hour validation. Saving never depends on AI.",
   },
   {
     icon: Brain,
     title: "Productivity DNA",
-    desc: "A behavioral profile built from your actual patterns after 7 active days, with monthly archetype history.",
+    desc: "AI-generated archetype built from your tracked patterns once you reach 7 active days.",
   },
   {
     icon: LineChart,
     title: "FocusFlow Score",
-    desc: "A transparent metric combining productive hours, consistency, focus ratio, habit adherence, and wellness.",
+    desc: "A transparent blend of productivity, consistency, focus, habit cadence, and wellness.",
   },
   {
     icon: Target,
     title: "Goals, tasks & streaks",
-    desc: "Goals calculate progress from matching logs alongside scheduled habit check-ins and prioritized subtasks.",
+    desc: "Goals auto-track matching activities alongside scheduled habit check-ins and streak milestones.",
   },
   {
     icon: MessageSquare,
     title: "AI Coach",
-    desc: "Streaming mentorship grounded in your last 30 days of logged hours, distractions, and score breakdown.",
+    desc: "Streaming coaching grounded in your verified metrics and score breakdown—no generic quotes.",
   },
   {
-    icon: FileBarChart2,
+    icon: Sparkles,
     title: "Reports & Wrapped",
-    desc: "Weekly, monthly, quarterly, and annual summaries exportable directly as PNG share cards and PDFs.",
+    desc: "Weekly, monthly, quarterly, and annual insights with downloadable PNG share cards and PDFs.",
   },
 ];
 
@@ -166,17 +163,17 @@ const STEPS = [
   {
     step: "01",
     title: "Log your day in seconds",
-    desc: "Capture deep work, learning, fitness, wellness, tasks, and habits in one workflow with built-in daily time limits.",
+    desc: "Record deep work, learning, fitness, wellness, tasks, and habits in one fast workflow with built-in daily time limits.",
   },
   {
     step: "02",
-    title: "Measure consistency automatically",
-    desc: "FocusFlow computes your FocusFlow Score, calendar heatmaps, and goal progress using your local timezone.",
+    title: "Score your consistency automatically",
+    desc: "FocusFlow computes your verified FocusFlow Score, calendar heatmaps, and goal progress in real time using your local timezone.",
   },
   {
     step: "03",
-    title: "Unlock deeper analysis",
-    desc: "Reach 7 active days for Productivity DNA, 21 days for Growth Simulator projections, and 30 days for FocusFlow Wrapped.",
+    title: "Unlock deeper AI intelligence",
+    desc: "Pass 7 active days for Productivity DNA, 21 days for Growth Simulator projections, and 30 days for FocusFlow Wrapped.",
   },
 ];
 
@@ -184,20 +181,20 @@ const SCREENSHOTS = [
   {
     src: "/screenshots/dashboard.png",
     alt: "FocusFlow AI Dashboard displaying the FocusFlow Score, category breakdown, and 14-day trend",
-    title: "Workspace Dashboard",
-    caption: "Review your FocusFlow Score, active streak, and category balance in one view.",
+    title: "Live Productivity Dashboard",
+    caption: "See your FocusFlow Score, streak status, and category balance at a glance.",
   },
   {
     src: "/screenshots/ai-coach.png",
     alt: "FocusFlow AI Coach providing data-grounded recommendations",
     title: "Data-Grounded AI Coach",
-    caption: "Ask specific questions about dips, distractions, or scheduling using real logs.",
+    caption: "Ask questions about dips, fatigue, or schedules with responses tied to real stats.",
   },
   {
     src: "/screenshots/reports.png",
     alt: "FocusFlow AI Reports showing activity distributions and weekly performance",
-    title: "Structured Reports",
-    caption: "Inspect weekly, monthly, quarterly, and annual distributions with clean charts.",
+    title: "Comprehensive Reports",
+    caption: "Track weekly, monthly, quarterly, and annual metrics with clean visual breakdowns.",
   },
 ];
 
@@ -207,22 +204,21 @@ function Landing() {
   const reducedMotion = usePrefersReducedMotion();
   const sampleScore = useCountUp(82, 950, reducedMotion);
   const [legalDialog, setLegalDialog] = useState<LegalDialog>(null);
-  const { theme, toggle } = useTheme();
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-divider bg-background/90 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6 sm:py-4">
-          <Link to="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-            <div className="grid h-8 w-8 place-items-center rounded-lg border border-primary/35 bg-violet-deep/80 text-accent shadow-glow sm:h-9 sm:w-9 sm:rounded-xl">
-              <Brain className="h-4 w-4 sm:h-4.5 sm:w-4.5" aria-hidden="true" />
+      <header className="sticky top-0 z-40 border-b border-border/40 bg-background/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <Link to="/" className="flex items-center gap-2">
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary shadow-glow">
+              <Brain className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
             </div>
-            <span className="whitespace-nowrap font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
+            <span className="font-display text-lg font-semibold tracking-tight">
               FocusFlow<span className="text-primary"> AI</span>
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="flex shrink-0 items-center gap-2 sm:gap-4">
+          <nav aria-label="Primary" className="flex items-center gap-4">
             <a
               href="#features"
               className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground md:inline"
@@ -247,24 +243,15 @@ function Landing() {
             >
               Privacy
             </a>
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label="Toggle theme"
-              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:border-primary/45 hover:text-foreground"
-            >
-              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
             <Link
               to="/auth"
-              className="whitespace-nowrap text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               Sign in
             </Link>
             <Link
               to="/auth"
-              className="whitespace-nowrap rounded-lg bg-gradient-primary px-3 py-1.5 text-xs font-medium text-primary-foreground shadow-glow transition hover:opacity-95 sm:px-4 sm:py-2 sm:text-sm"
+              className="rounded-full bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-glow transition hover:scale-[1.02] hover:opacity-95"
             >
               Get started
             </Link>
@@ -275,22 +262,22 @@ function Landing() {
       <main id="main-content">
         {/* Hero */}
         <section className="mx-auto max-w-5xl px-6 pt-16 pb-20 text-center">
-          <div className="motion-safe:animate-fade-up mx-auto inline-flex min-h-7 items-center gap-2 rounded-md border border-border bg-background-secondary px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-            Personal Productivity Intelligence
+          <div className="motion-safe:animate-fade-up mx-auto inline-flex min-h-7 items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> Powered by
+            FocusFlow Intelligence Engine
           </div>
           <h1
-            className="motion-safe:animate-fade-up mt-6 font-display text-5xl font-semibold leading-[1.06] tracking-tight text-foreground md:text-7xl"
+            className="motion-safe:animate-fade-up mt-6 font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl"
             style={{ animationDelay: "70ms" }}
           >
-            Your day, decoded into <span className="text-primary">focus</span>.
+            Your day, decoded into <span className="text-gradient">focus</span>.
           </h1>
           <p
-            className="motion-safe:animate-fade-up mx-auto mt-6 max-w-2xl text-base leading-relaxed text-foreground-secondary md:text-lg"
+            className="motion-safe:animate-fade-up mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg"
             style={{ animationDelay: "140ms" }}
           >
-            Log daily sessions in seconds. FocusFlow AI computes your focus score, maps your
-            Productivity DNA, models routine changes, and connects your habits to a clear timeline.
+            Log your day in seconds. FocusFlow AI scores your productivity, builds your Productivity
+            DNA, predicts your growth, and turns your habits into a personal evolution timeline.
           </p>
           <div
             className="motion-safe:animate-fade-up mt-10 flex flex-wrap items-center justify-center gap-3"
@@ -298,7 +285,7 @@ function Landing() {
           >
             <Link
               to="/auth"
-              className="group inline-flex items-center gap-1.5 rounded-lg bg-gradient-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:scale-[1.02]"
             >
               Start your first day
               <ArrowRight
@@ -308,7 +295,7 @@ function Landing() {
             </Link>
             <a
               href="#how"
-              className="rounded-lg border border-border bg-surface px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/45 hover:bg-surface-strong"
+              className="rounded-full border border-border px-6 py-3 text-sm transition-colors hover:bg-surface/60"
             >
               How it works
             </a>
@@ -318,24 +305,28 @@ function Landing() {
             className="motion-safe:animate-fade-up relative mx-auto mt-16 max-w-4xl"
             style={{ animationDelay: "280ms" }}
           >
-            <div className="glass-strong relative rounded-2xl p-6 text-left">
-              <div className="mb-4 flex items-center justify-between border-b border-divider pb-3">
-                <span className="text-xs font-medium text-foreground-secondary">
-                  Workspace Preview
+            <div
+              className="absolute -inset-x-10 -top-10 h-64 bg-gradient-primary opacity-20 blur-3xl"
+              aria-hidden="true"
+            />
+            <div className="glass-strong relative rounded-3xl p-6 text-left">
+              <div className="mb-4 flex items-center justify-between border-b border-border/50 pb-3">
+                <span className="text-xs font-medium text-muted-foreground">
+                  Interactive Workspace Preview
                 </span>
-                <span className="rounded-md border border-border bg-background-secondary px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                  Sample Data
+                <span className="rounded-full border border-border bg-surface/70 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                  Sample Preview Data
                 </span>
               </div>
               <div className="grid min-h-[220px] gap-4 md:grid-cols-3">
                 <div className="min-h-[108px] md:col-span-1">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                  <p className="text-xs uppercase tracking-widest text-muted-foreground">
                     FocusFlow Score
                   </p>
-                  <p className="mt-2 font-display text-6xl font-semibold tabular-nums text-accent">
+                  <p className="mt-2 font-display text-6xl font-semibold text-gradient tabular-nums">
                     {sampleScore}
                   </p>
-                  <p className="mt-1 text-xs text-muted-foreground">Illustrative weekly preview</p>
+                  <p className="mt-1 text-xs text-success">Illustrative weekly preview</p>
                 </div>
                 <Stat label="Deep Work" value="6.4h" />
                 <Stat label="Distractions" value="38m" tone="warn" />
@@ -351,11 +342,9 @@ function Landing() {
         <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-24">
           <Reveal>
             <div className="text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
-                Capabilities
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-foreground">
-                One workspace for tracked effort and analysis
+              <p className="text-xs uppercase tracking-widest text-primary">Capabilities</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold">
+                An intelligence layer for your time
               </h2>
             </div>
           </Reveal>
@@ -372,25 +361,21 @@ function Landing() {
         <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-24">
           <Reveal>
             <div className="text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
-                Workflow
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-foreground">
-                From daily logs to clear patterns
+              <p className="text-xs uppercase tracking-widest text-primary">How it works</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold">
+                From daily logs to personal evolution
               </h2>
             </div>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {STEPS.map((s, idx) => (
               <Reveal key={s.step} delayMs={idx * 90}>
-                <div className="glass h-full rounded-xl p-6 transition-colors hover:border-primary/45">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface-strong font-mono text-xs font-medium text-primary">
+                <div className="glass h-full rounded-2xl p-6 transition hover:border-primary/40">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 font-mono text-xs font-semibold text-primary">
                     {s.step}
                   </span>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-foreground">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">{s.desc}</p>
+                  <h3 className="mt-4 font-display text-lg font-semibold">{s.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -401,22 +386,20 @@ function Landing() {
         <section id="screenshots" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-24">
           <Reveal>
             <div className="text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
-                Inside the App
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-foreground">
-                Designed for calm, deliberate work
+              <p className="text-xs uppercase tracking-widest text-primary">Inside the App</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold">
+                Built for calm, deliberate focus
               </h2>
-              <p className="mx-auto mt-2 max-w-xl text-sm text-foreground-secondary">
-                Product views captured from the FocusFlow AI workspace.
+              <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
+                Real screenshots from the FocusFlow AI workspace.
               </p>
             </div>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {SCREENSHOTS.map((shot, idx) => (
               <Reveal key={shot.src} delayMs={idx * 90}>
-                <figure className="glass overflow-hidden rounded-xl transition-colors hover:border-primary/45">
-                  <div className="aspect-video w-full overflow-hidden border-b border-divider bg-background-secondary">
+                <figure className="glass overflow-hidden rounded-2xl border border-border/60 transition hover:-translate-y-1 hover:border-primary/40">
+                  <div className="aspect-video w-full overflow-hidden bg-surface/60">
                     <img
                       src={shot.src}
                       alt={shot.alt}
@@ -427,12 +410,8 @@ function Landing() {
                     />
                   </div>
                   <figcaption className="p-5">
-                    <h3 className="font-display text-base font-semibold text-foreground">
-                      {shot.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-foreground-secondary">
-                      {shot.caption}
-                    </p>
+                    <h3 className="font-display text-base font-semibold">{shot.title}</h3>
+                    <p className="mt-1 text-xs text-muted-foreground">{shot.caption}</p>
                   </figcaption>
                 </figure>
               </Reveal>
@@ -443,22 +422,22 @@ function Landing() {
         {/* Data & Privacy */}
         <section id="privacy" className="mx-auto max-w-5xl scroll-mt-20 px-6 pb-24">
           <Reveal>
-            <div className="glass-strong rounded-2xl p-8 md:p-10">
+            <div className="glass-strong rounded-3xl p-8 md:p-10">
               <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                 <div className="max-w-xl space-y-3">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
-                    Privacy &amp; Data Handling
+                  <p className="text-xs uppercase tracking-widest text-primary">
+                    Privacy & Data Handling
                   </p>
-                  <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">
-                    Your records remain under your control
+                  <h2 className="font-display text-2xl font-semibold md:text-3xl">
+                    Your productivity history belongs strictly to you
                   </h2>
-                  <p className="text-sm leading-relaxed text-foreground-secondary">
+                  <p className="text-sm text-muted-foreground">
                     FocusFlow AI enforces database-level Row Level Security on every table, encrypts
                     emotional reflection notes on the server before storage, and never sells or
                     shares personal logs with third-party advertisers.
                   </p>
                 </div>
-                <ul className="space-y-3 text-sm text-foreground">
+                <ul className="space-y-3 text-sm">
                   <li className="flex items-start gap-2.5">
                     <Shield className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                     <span>Per-user Supabase RLS isolation across all tables</span>
@@ -469,14 +448,14 @@ function Landing() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Download className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span>Full JSON export &amp; account deletion in Settings</span>
+                    <span>One-click full JSON export & account deletion in Settings</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-primary"
                       aria-hidden="true"
                     />
-                    <span>All scores derived strictly from your logged data</span>
+                    <span>Zero fake metrics or fabricated behavioral insights</span>
                   </li>
                 </ul>
               </div>
@@ -487,20 +466,20 @@ function Landing() {
         {/* Closing CTA */}
         <section className="mx-auto max-w-4xl px-6 pb-24 text-center">
           <Reveal>
-            <div className="glass rounded-2xl border-primary/25 p-10">
-              <h2 className="font-display text-3xl font-semibold text-foreground md:text-4xl">
-                See what your hours actually add up to.
+            <div className="glass rounded-3xl border border-primary/25 p-10">
+              <h2 className="font-display text-3xl font-semibold md:text-4xl">
+                Ready to see what your hours add up to?
               </h2>
-              <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-foreground-secondary">
-                Record your first activity in under 15 seconds and establish your baseline FocusFlow
-                Score.
+              <p className="mx-auto mt-3 max-w-lg text-sm text-muted-foreground">
+                Log your first activity in under 15 seconds and start building your baseline
+                FocusFlow Score today.
               </p>
               <div className="mt-7">
                 <Link
                   to="/auth"
-                  className="inline-flex items-center gap-2 rounded-lg bg-gradient-primary px-7 py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-7 py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:scale-[1.02]"
                 >
-                  Create your workspace
+                  Create your free workspace
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -509,7 +488,7 @@ function Landing() {
         </section>
       </main>
 
-      <footer className="border-t border-divider py-8">
+      <footer className="border-t border-border/60 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-muted-foreground sm:flex-row">
           <p>Developed by Pranav M · FocusFlow AI 2.0</p>
           <div className="flex flex-wrap items-center gap-5">
@@ -548,7 +527,7 @@ function Landing() {
                   How FocusFlow AI handles your personal records
                 </DialogDescription>
               </DialogHeader>
-              <div className="space-y-3 text-sm leading-relaxed text-foreground-secondary">
+              <div className="space-y-3 text-sm text-muted-foreground">
                 <p>
                   All activity logs, tasks, habits, goals, emotional reflections, and AI-generated
                   stories are stored in PostgreSQL with Supabase Row Level Security scoped strictly
@@ -562,7 +541,7 @@ function Landing() {
                 </p>
                 <p>
                   You can export your complete dataset as JSON or permanently delete your account
-                  and all associated records at any time from Settings &amp; Profile.
+                  and all associated records at any time from Settings & Profile.
                 </p>
               </div>
             </>
@@ -573,7 +552,7 @@ function Landing() {
                 <DialogTitle>Terms of Service</DialogTitle>
                 <DialogDescription>FocusFlow AI usage guidelines</DialogDescription>
               </DialogHeader>
-              <div className="space-y-3 text-sm leading-relaxed text-foreground-secondary">
+              <div className="space-y-3 text-sm text-muted-foreground">
                 <p>
                   FocusFlow AI is a personal productivity analytics and reflection tool. Insights,
                   scores, and AI coaching responses are informational and do not constitute medical,
@@ -589,10 +568,10 @@ function Landing() {
           {legalDialog === "contact" && (
             <>
               <DialogHeader>
-                <DialogTitle>Contact &amp; Support</DialogTitle>
+                <DialogTitle>Contact & Support</DialogTitle>
                 <DialogDescription>FocusFlow AI project details</DialogDescription>
               </DialogHeader>
-              <div className="space-y-3 text-sm leading-relaxed text-foreground-secondary">
+              <div className="space-y-3 text-sm text-muted-foreground">
                 <p>FocusFlow AI is built and maintained by Pranav M.</p>
                 <p>
                   For bug reports, feature feedback, or account inquiries, visit the project
@@ -601,7 +580,7 @@ function Landing() {
                     href="https://github.com/pranavmoff/FocusFlowAI2.0"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-primary underline underline-offset-2"
+                    className="text-primary underline"
                   >
                     github.com/pranavmoff/FocusFlowAI2.0
                   </a>
@@ -618,25 +597,23 @@ function Landing() {
 
 function Stat({ label, value, tone }: { label: string; value: string; tone?: "warn" | "primary" }) {
   const cls =
-    tone === "warn" ? "text-warning" : tone === "primary" ? "text-accent" : "text-foreground";
+    tone === "warn" ? "text-warning" : tone === "primary" ? "text-primary" : "text-foreground";
   return (
-    <div className="min-h-[104px] rounded-xl border border-divider bg-background-secondary p-4 transition-colors hover:border-primary/35">
-      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-        {label}
-      </p>
-      <p className={`mt-2 font-display text-2xl font-semibold tabular-nums ${cls}`}>{value}</p>
+    <div className="glass min-h-[104px] rounded-2xl p-4 transition-colors hover:border-primary/30">
+      <p className="text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
+      <p className={`mt-2 font-display text-2xl font-semibold ${cls}`}>{value}</p>
     </div>
   );
 }
 
 function Feature({ icon: Icon, title, desc }: { icon: any; title: string; desc: string }) {
   return (
-    <div className="glass group h-full rounded-xl p-6 transition-colors hover:border-primary/45">
-      <div className="grid h-10 w-10 place-items-center rounded-lg border border-primary/25 bg-surface-strong text-primary transition-colors group-hover:border-primary/50 group-hover:text-accent">
-        <Icon className="h-5 w-5" aria-hidden="true" />
+    <div className="glass group h-full rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/40">
+      <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary shadow-glow transition-transform group-hover:scale-105">
+        <Icon className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
       </div>
-      <h3 className="mt-4 font-display text-lg font-semibold text-foreground">{title}</h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-foreground-secondary">{desc}</p>
+      <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
     </div>
   );
 }

@@ -114,14 +114,14 @@ function GoalsPage() {
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+          className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-glow"
         >
           <Plus className="h-4 w-4" /> New goal
         </button>
       </div>
 
       {open && (
-        <form onSubmit={handleCreate} noValidate className="glass-strong rounded-2xl p-5">
+        <form onSubmit={handleCreate} noValidate className="glass-strong rounded-3xl p-5">
           <div className="grid gap-3 md:grid-cols-2">
             <div>
               <label className="block">
@@ -300,13 +300,13 @@ function GoalsPage() {
             <Target className="mx-auto h-8 w-8 text-primary" />
             <p className="mt-3 font-display text-base">No active goals yet</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Set a daily or weekly time target and track progress automatically as you log matching
-              activities.
+              Set a daily or weekly time target and Watch progress update automatically as you log
+              matching activities.
             </p>
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-gradient-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gradient-primary px-4 py-2 text-xs font-medium text-primary-foreground"
             >
               <Plus className="h-3.5 w-3.5" /> Create your first goal
             </button>

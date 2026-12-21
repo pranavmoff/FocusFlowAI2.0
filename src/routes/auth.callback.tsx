@@ -95,14 +95,10 @@ function AuthCallbackPage() {
 
   return (
     <main className="grid min-h-screen place-items-center px-4">
-      <div className="glass-strong rounded-2xl px-10 py-12 text-center">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary">
-          FocusFlow AI
-        </p>
-        <h1 className="mt-3 font-display text-2xl font-semibold text-foreground">{message}</h1>
-        <p className="mt-2 text-sm text-foreground-secondary">
-          Please wait while we complete verification.
-        </p>
+      <div className="glass-strong rounded-3xl px-10 py-12 text-center">
+        <p className="text-sm font-medium tracking-widest text-muted-foreground">FocusFlow AI</p>
+        <h1 className="mt-3 text-2xl font-semibold">{message}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Hang tight, this only takes a moment.</p>
       </div>
     </main>
   );

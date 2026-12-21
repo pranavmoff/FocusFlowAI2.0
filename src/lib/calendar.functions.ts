@@ -19,18 +19,18 @@ function emotionColor(em: string) {
   return (
     (
       {
-        happy: "#d4b07c",
-        calm: "#93a0c9",
-        excited: "#c3a9d9",
-        sad: "#79658f",
-        angry: "#d97b84",
-        anxious: "#8891b0",
-        tired: "#898093",
-        frustrated: "#b86f7c",
-        grateful: "#b5a1c9",
-        confident: "#9b83b9",
+        happy: "#facc15",
+        calm: "#3b82f6",
+        excited: "#f97316",
+        sad: "#a855f7",
+        angry: "#ef4444",
+        anxious: "#14b8a6",
+        tired: "#64748b",
+        frustrated: "#f43f5e",
+        grateful: "#ec4899",
+        confident: "#10b981",
       } as Record<string, string>
-    )[em] ?? "#898093"
+    )[em] ?? "#6b7280"
   );
 }
 

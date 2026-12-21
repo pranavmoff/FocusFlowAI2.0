@@ -1,158 +1,194 @@
-# FocusFlow AI 2.0
+# FocusFlow AI 2.0 (Previous Original UI)
 
-FocusFlow AI 2.0 is a productivity intelligence platform uniting daily activity logging, task and habit tracking, emotional reflection, analytics reports, and grounded AI coaching inside a calm, refined workspace.
+> **Archive Notice:** This repository (`FocusFlowAI2.0`) preserves the previous original FocusFlow AI interface. For the active, redesigned official application, visit **[FocusFlowAI](https://github.com/pranavmoff/FocusFlowAI)**.
 
-This release introduces the **Dark Violet Luxury Intelligence** visual identity across both dark (primary) and light themes while preserving the full application architecture, layout structure, Supabase integration, database schema, Row Level Security policies, and AI functionality.
+FocusFlow AI 2.0 is an intelligent personal productivity workspace designed to bring your tasks, goals, habits, emotional reflection, and AI-powered guidance into a single, cohesive experience.
 
-**Repository:** [https://github.com/pranavmoff/FocusFlowAI2.0](https://github.com/pranavmoff/FocusFlowAI2.0)
+**Repository:** [https://github.com/pranavmoff/FocusFlowAI2.0](https://github.com/pranavmoff/FocusFlowAI2.0)  
+**Official Redesigned Repository:** [https://github.com/pranavmoff/FocusFlowAI](https://github.com/pranavmoff/FocusFlowAI)
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-49375F?style=flat-square)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19-49375F?style=flat-square)](https://react.dev/)
-[![TanStack Start](https://img.shields.io/badge/TanStack_Start-1.168-49375F?style=flat-square)](https://tanstack.com/start)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-49375F?style=flat-square)](https://tailwindcss.com/)
-[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_16-49375F?style=flat-square)](https://supabase.com/)
-[![Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash-49375F?style=flat-square)](https://aistudio.google.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![TanStack Router](https://img.shields.io/badge/TanStack_Router-FF4154?style=flat-square&logo=react-table&logoColor=white)](https://tanstack.com/router)
+[![Google Gemini](https://img.shields.io/badge/Gemini_2.5_Flash-4285F4?style=flat-square&logo=google&logoColor=white)](https://aistudio.google.com/)
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
 
 ---
 
-## Visual Identity — Dark Violet Luxury Intelligence
+## Overview & Problem Statement
 
-FocusFlow AI 2.0 replaces generic mint-purple gradients and heavy glassmorphism with crisp layered plum/violet surfaces, restrained lavender and orchid accents, and editorial typography.
+Productivity often becomes fragmented across multiple apps—a to-do list in one tool, a habit tracker in another, notes in a third, and an AI chat interface somewhere else entirely. This fragmentation causes context switching, manual busywork, and a lack of true insight into where your time and energy go.
 
-### Color Tokens
-
-| Role | Dark Theme (Primary) | Light Theme |
-| :--- | :--- | :--- |
-| Primary background | `#100D18` | `#F4F0F7` |
-| Secondary background | `#171321` | `#FAF8FC` |
-| Primary surface | `#1C1727` | `#FFFFFF` |
-| Elevated surface | `#262033` | `#EDE6F2` |
-| Secondary elevated surface | `#30253F` | `#E8E0EE` |
-| Primary accent | `#9B83B9` | `#79618E` |
-| Secondary accent | `#C3A9D9` | `#9277A9` |
-| Muted lavender | `#79658F` | `#B5A1C5` |
-| Deep violet | `#49375F` | `#49375F` |
-| Primary text | `#F4EFFB` | `#30263B` |
-| Secondary text | `#B9AEC9` | `#756A80` |
-| Muted text | `#898093` | `#91869B` |
-| Borders | `#342C40` | `#DDD3E5` |
-| Subtle dividers | `#2B2535` | `#E7E0EB` |
-
-### Typography
-
-- **Headings:** Manrope (500, 600, 700)
-- **Body & UI:** Inter (400, 500, 600, 700)
-- **Metrics, dates & technical data:** Geist Mono (400, 500, 600) with `tabular-nums`
-
-### Theme Previews
-
-| Dark Mode (Primary) | Light Mode |
-| :---: | :---: |
-| ![FocusFlow AI 2.0 Landing Dark](docs/screenshots/v2/landing-dark.png) | ![FocusFlow AI 2.0 Landing Light](docs/screenshots/v2/landing-light.png) |
-| ![FocusFlow AI 2.0 Auth Dark](docs/screenshots/v2/auth-dark.png) | ![FocusFlow AI 2.0 Auth Light](docs/screenshots/v2/auth-light.png) |
+**FocusFlow AI** unites these disparate pieces into a centralized, intelligent workspace. By tracking your daily actions in one place, FocusFlow AI calculates an objective **FocusFlow Score**, builds habit consistency, links daily effort to long-term goals, protects your mental wellness, and grounds an intelligent **AI Coach** in your real, verified workload.
 
 ---
 
 ## Key Features
 
-- **Dashboard**: 7-day rolling FocusFlow Score (0–100), persona readout, category breakdown, 14-day area trend, and 4-week constructive bar chart (theme-aware Recharts).
-- **Activity Logging**: Fast logging with autocomplete suggestions, 24-hour daily validation cap, signed time corrections, search/category filters, sorting, and pagination.
-- **Tasks & Subtasks**: Priority levels (`low` / `medium` / `high`), due dates, hour/minute estimates, nested subtasks, and a collapsible Completed archive with undo.
-- **Goals**: Daily and weekly time targets auto-computed from matching logged activities or explicit activity overrides.
-- **Habits & Streaks**: Curated habit library, custom scheduled habits (`daily`, `weekdays`, `weekends`, `weekly`), weekly check-in calendar, historical date inspection, and streak milestones.
-- **Emotional Reflection**: 10 mood states with server-encrypted private reflection notes using PostgreSQL `pgcrypto`.
-- **Productivity DNA**: 5-axis behavioral radar, archetype profile, monthly evolution timeline, and PNG card export (unlocks at 7 active days).
-- **Life Story**: Weekly, monthly, and yearly grounded narratives with version archive and PNG share card export.
-- **FocusFlow Wrapped**: Monthly, quarterly, and annual summaries exportable to PNG and PDF (unlocks at 30 active days).
-- **Growth Timeline**: Deduplicated multi-source chronological feed with grouping and date/category filtering.
-- **AI Productivity Simulator**: Interactive routine sliders projecting score, consistency, focus, and archetype shifts (unlocks at 21 active days).
-- **Reports**: Weekly, monthly, and yearly breakdowns with area, donut, and horizontal bar charts plus PDF export.
-- **AI Coach**: Streaming conversational mentorship powered by Google Gemini 2.5 Flash grounded in the user's last 30 days of activity.
-- **Calendar**: Monthly FocusFlow Score heatmap with day-level modal summaries.
-- **Settings & Profile**: Display name, timezone detection, notification preferences, password management, full JSON export, and account deletion.
-- **Authentication**: Sign in, sign up, email verification landing page (anti-scanner safe), password recovery, and reset password flows.
+- 📊 **Executive Dashboard**: Real-time FocusFlow Score (0–100) computed over a 7-day rolling window, tracking productivity, consistency, focus, and wellness ratios alongside recent activity logs.
+- ✅ **Task & Subtask Management**: Full task lifecycle with priority tags (Low/Medium/High), due dates, estimated duration chips (Hours & Minutes), and collapsible subtasks.
+- 🎯 **Goal Tracking**: Link high-level targets to specific categories or exact activities with real-time progress aggregation.
+- 🔁 **Habit Tracking & Streaks**: Pre-seeded catalog of 22 research-backed habits across Learning, Fitness, Health, Productivity, and Mindfulness, with daily completion toggles and animated streak flame counters.
+- ⚡ **Natural Language Activity Logging**: 3-tier classification engine (Exact Dataset Lookup $\rightarrow$ Deterministic Keywords $\rightarrow$ Asynchronous Background Gemini Classification) ensuring instantaneous saving.
+- 💬 **Grounded AI Coach**: Conversational mentorship powered by Google Gemini 2.5 Flash, strictly grounded in your last 30 days of activity metrics, top distractions, and productivity persona.
+- 💖 **Emotional State & Reflection**: Track daily mood across 11 emotions with private reflection notes encrypted at rest using PostgreSQL `pgcrypto` symmetric encryption.
+- 🧬 **Productivity DNA**: Algorithmic classification into one of 6 archetypes (*Consistent Grinder, Deep Learner, Focused Builder, Distracted Achiever, Burnout Risk, Balanced Performer*) with month-over-month history.
+- 📖 **Life Story Synthesis**: Transform raw productivity numbers into an engaging, literary narrative across weekly, monthly, and yearly intervals.
+- 🧪 **AI Productivity Simulator**: What-if scenario testing with interactive sliders to project score, consistency, and DNA shifts (requires 21+ active days).
+- 🎁 **FocusFlow Wrapped**: Shareable Spotify-Wrapped-style summary cards for monthly, quarterly, and annual growth, exportable directly as PNG or PDF (requires 30+ active days).
+- 📈 **Reports & Growth Timeline**: Interactive visual breakdown of category time distribution and chronological activity feeds.
+- 🔐 **Hardened Authentication**: Email verification, session persistence, and password reset flows with intermediate token-landing protection to prevent email scanner burnout.
 
 ---
 
-## Tech Stack
+## Visual Product Walkthrough
 
-| Layer | Technology |
-| :--- | :--- |
-| Frontend | React 19, TypeScript 5.8 |
-| Framework & Routing | TanStack Start & TanStack Router (file-based SSR/CSR + `createServerFn`) |
-| Bundler & Server | Vite 7, Nitro 3 (Vercel & Cloudflare Module presets) |
-| Styling | Tailwind CSS v4, Radix UI primitives, Lucide React |
-| Backend & Database | Supabase (PostgreSQL 16, GoTrue Auth, RLS, `pgcrypto`) |
-| AI | Google Gemini 2.5 Flash via `@ai-sdk/google` & Vercel AI SDK |
-| Visualization & Exports | Recharts 2.15, `html2canvas-pro`, `jsPDF` |
+### 📊 Executive Dashboard
+The central command center. See your 7-day FocusFlow Score, consistency ratios, quick actions, and recent activities.
+![Dashboard Overview](docs/screenshots/dashboard/overview.png)
+
+### ✅ Task Management
+Organize, estimate, and execute tasks with nested subtasks and priority tags.
+![Tasks Management](docs/screenshots/tasks/task-list.png)
+
+### 🎯 Goals & Milestones
+Connect daily actions directly to overarching objectives with automated progress calculation.
+![Goals Progress](docs/screenshots/goals/goal-progress.png)
+
+### 🔁 Habits & Streaks
+Cultivate daily routines using the curated habit catalog and build momentum with streak tracking.
+![Habits Tracker](docs/screenshots/habits/habit-calendar.png)
+
+### 🤖 Grounded AI Coach
+Engage with an intelligent mentor that evaluates your verified logged hours and top distractions.
+![AI Coach](docs/screenshots/ai-coach/chat-conversation.png)
+
+### 📈 Reports & Analytics
+Explore deep work trends, category breakdowns, and time distribution charts.
+![Reports & Analytics](docs/screenshots/reports/weekly-report.png)
+
+### 🔐 Secure Authentication & Recovery
+Robust authentication flow with strong password validation, anti-enumeration safeguards, and intermediate verification landing pages.
+| Sign In | Sign Up | Password Recovery |
+| :---: | :---: | :---: |
+| ![Sign In](docs/screenshots/authentication/login.png) | ![Sign Up](docs/screenshots/authentication/registration.png) | ![Forgot Password](docs/screenshots/authentication/forgot-password.png) |
+
+### 👤 Profile & App Settings
+Customize your display name, productivity persona, account settings, and switch between Light and Dark themes.
+![Profile & Settings](docs/screenshots/settings/preferences.png)
 
 ---
 
-## Local Setup
+## Database Architecture (ERD)
 
-### Prerequisites
+The database schema is defined in `supabase/migrations/20260701000000_initial_schema.sql` and includes 17 tables, Row Level Security policies, stored procedures, and triggers:
 
-- **Node.js** `>= 22.12.0`
-- **npm** `>= 10`
-- A **Supabase** project (with migrations in `supabase/migrations/` applied)
-- A **Google AI Studio** API key for Gemini features
+```mermaid
+erDiagram
+    users ||--o| profiles : "has"
+    users ||--o{ activities : "logs"
+    users ||--o{ goals : "sets"
+    users ||--o{ streaks : "maintains"
+    users ||--o{ achievements : "earns"
+    users ||--o{ ai_insights : "receives"
+    users ||--o| productivity_dna : "possesses"
+    users ||--o{ dna_history : "tracks"
+    users ||--o{ life_stories : "generates"
+    users ||--o{ user_habits : "builds"
+    users ||--o{ habit_completions : "completes"
+    users ||--o{ emotion_entries : "records"
+    users ||--o{ tasks : "owns"
+    users ||--o{ subtasks : "manages"
 
-### Installation
-
-```bash
-git clone https://github.com/pranavmoff/FocusFlowAI2.0.git
-cd FocusFlowAI2.0
-npm install
-cp .env.example .env.local
+    user_habits ||--o{ habit_completions : "logs"
+    habit_catalog ||--o{ user_habits : "templates"
+    tasks ||--o{ subtasks : "contains"
 ```
 
-Populate `.env.local` with your own Supabase and Gemini credentials, then start the dev server:
+---
 
-```bash
-npm run dev
-```
+## Tech Stack & Dependencies
 
-The app runs at `http://localhost:8080` by default.
-
-### Environment Variables
-
-See [`.env.example`](.env.example) for the complete template. Never commit `.env` or `.env.local`.
-
-| Variable | Scope | Description |
+| Technology | Layer | Purpose |
 | :--- | :--- | :--- |
-| `VITE_SUPABASE_URL` | Client & SSR | Your Supabase project URL |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Client & SSR | Your Supabase anon/publishable key |
-| `VITE_SITE_URL` | Client & Build | Canonical site URL used for auth redirects & SEO |
-| `SUPABASE_URL` | Server-only | Supabase project URL for server functions |
-| `SUPABASE_PUBLISHABLE_KEY` | Server-only | Supabase publishable key for auth middleware |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-only | Admin key used strictly in `*.server.ts` / account deletion |
-| `GEMINI_API_KEY` | Server-only | Google AI Studio API key for AI Coach, DNA, Story, Reports |
-| `GEMINI_MODEL` | Server-only | Optional model override (defaults to `gemini-2.5-flash`) |
+| **React 19** | Frontend | Modern concurrent UI library |
+| **TypeScript 5.8** | Full-Stack | End-to-end type safety |
+| **TanStack Start & Router** | Framework | Type-safe file-based routing & isomorphic server functions (`createServerFn`) |
+| **Vite 7** | Bundler | Rapid HMR development and production asset bundling |
+| **Nitro 3** | Server Engine | Universal deployment engine supporting Vercel and Cloudflare presets |
+| **Supabase (PostgreSQL 16)** | BaaS | GoTrue authentication, relational tables, RLS, and `pgcrypto` encryption |
+| **Tailwind CSS 4** | Styling | Utility-first styling with custom glassmorphism and aurora themes |
+| **Google Gemini 2.5 Flash** | AI Core | Direct LLM integration via `@ai-sdk/google` for coaching and classification |
+| **Recharts 2.15** | Data Viz | Dynamic charts for category distribution and productivity metrics |
+| **html2canvas-pro & jsPDF** | Export Engine | Client-side export of FocusFlow Wrapped cards to PNG and PDF |
 
 ---
 
-## Scripts
+## Project Structure
 
-```bash
-npm run dev       # Start Vite dev server
-npm run build     # Build production client + Nitro server bundles
-npm run preview   # Preview production build locally
-npm run lint      # Run ESLint + Prettier checks
-npx tsc --noEmit  # Run TypeScript type check
-node --experimental-strip-types --test src/lib/phase*.test.ts  # Run unit tests
+```
+FocusFlowAI/
+├── .wrangler/                  # Cloudflare worker build metadata
+├── docs/                       # Documentation, architecture diagrams & visual assets
+│   ├── FocusFlowAI_Complete_Project_Journey.md   # Complete 16-chapter engineering narrative
+│   ├── FocusFlowAI_Complete_Project_Journey.pdf  # Downloadable executive project journey PDF
+│   ├── SCREENSHOT_INDEX.md     # Detailed index of all application visual captures
+│   ├── diagrams/               # Source Mermaid diagram files (.mmd)
+│   └── screenshots/            # Feature-organized application screenshots
+├── scripts/
+│   └── fix-nf3-nft.mjs         # Postinstall patch resolving @vercel/nft bundling conflicts
+├── src/
+│   ├── components/             # Reusable UI primitives (Radix) & AppShell layout
+│   ├── hooks/                  # Client hooks (useTheme, useMobile)
+│   ├── integrations/supabase/  # Client & server Supabase SDK, auth-middleware, types
+│   ├── lib/                    # Isomorphic scoring logic, RPC functions, AI provider
+│   │   ├── ai-provider.server.ts # Gemini client gateway with 25s timeout signal
+│   │   ├── scoring.ts          # Pure mathematical scoring & persona derivation
+│   │   └── *.functions.ts      # Domain-specific TanStack Start server functions
+│   ├── routes/                 # File-based routes (15 authenticated views, auth flows)
+│   └── styles.css              # Design tokens, CSS variables, glassmorphic styles
+├── supabase/
+│   ├── config.toml             # Supabase CLI project configuration
+│   └── migrations/             # Consolidated, idempotent PostgreSQL 16 schema
+├── package.json
+└── vite.config.ts              # Nitro preset configuration & path aliases
 ```
 
 ---
 
-## Security & Privacy
+## Prerequisites
 
-- All server-only credentials (`SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`) are isolated inside server modules and never bundled into client JavaScript.
-- PostgreSQL Row Level Security scopes every table strictly to `auth.uid() = user_id`.
-- Emotional reflection notes are encrypted server-side before storage.
-- Verification links use intermediate human-click confirmation pages to protect one-time OTP tokens from automated email scanners.
+- **Node.js**: `>= 22.12.0` (Tested on Node.js `v24.16.0`)
+- **Package Manager**: `npm` (v10+)
+- **Supabase Account**: A free Supabase project for PostgreSQL and Authentication
+- **Google AI Studio Key**: A free Gemini API key from [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey)
 
 ---
 
-## Author
+## Security Notes & Privacy Guardrails
 
-Designed and built by **Pranav M** ([@pranavmoff](https://github.com/pranavmoff)).
+- **Zero Secret Leakage:** `SUPABASE_SERVICE_ROLE_KEY` and `GEMINI_API_KEY` are isolated in `.server.ts` modules and never sent to browser bundles.
+- **Row Level Security:** Strict PostgreSQL RLS guarantees that authenticated users can only read, write, or delete their own rows (`auth.uid() = user_id`).
+- **Encrypted Journals:** Emotional reflection notes are encrypted at rest using PostgreSQL `pgcrypto` symmetric encryption with SHA-256 derived keys.
+- **Anti-Scanner Tokens:** Verification links land on intermediate pages that require an explicit human click, protecting one-time OTP tokens from automatic email client scanners.
+- **AI Timeout Shield:** All Gemini API requests are bounded by a 25-second `AbortSignal` timeout to prevent hanging serverless functions.
+
+---
+
+## Future Roadmap
+
+- 📅 **Bidirectional Calendar Sync**: Native integration with Google Calendar and Outlook via CalDAV/OAuth.
+- 📱 **Progressive Web App (PWA)**: Offline-first activity logging with automatic background sync.
+- ⏰ **Proactive Coaching Notifications**: Morning schedule briefings and evening habit reminders.
+- 👥 **Accountability Pods**: Shared goal tracking with friends without exposing private reflection notes.
+
+---
+
+## Author & Credits
+
+Designed, architected, and built by **Pranav M**.
+- **GitHub:** [@pranavmoff](https://github.com/pranavmoff)
+- **Repository:** [https://github.com/pranavmoff/FocusFlowAI2.0](https://github.com/pranavmoff/FocusFlowAI2.0)
+- **Official FocusFlow AI:** [https://github.com/pranavmoff/FocusFlowAI](https://github.com/pranavmoff/FocusFlowAI)

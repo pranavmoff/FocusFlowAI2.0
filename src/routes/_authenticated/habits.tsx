@@ -32,11 +32,11 @@ export const Route = createFileRoute("/_authenticated/habits")({
 });
 
 const CATEGORY_COLORS: Record<string, string> = {
-  Learning: "border border-border bg-surface-strong text-foreground",
-  Fitness: "border border-border bg-surface-strong text-foreground",
-  Health: "border border-border bg-surface-strong text-foreground",
-  Productivity: "border border-primary/30 bg-primary/10 text-primary",
-  Mindfulness: "border border-border bg-surface-strong text-foreground",
+  Learning: "from-blue-500/20 to-cyan-500/20 text-blue-300",
+  Fitness: "from-orange-500/20 to-red-500/20 text-orange-300",
+  Health: "from-emerald-500/20 to-teal-500/20 text-emerald-300",
+  Productivity: "from-violet-500/20 to-fuchsia-500/20 text-violet-300",
+  Mindfulness: "from-amber-500/20 to-yellow-500/20 text-amber-300",
 };
 
 const SCHEDULE_LABELS: Record<string, string> = {
@@ -359,7 +359,7 @@ function HabitsPage() {
           <button
             type="button"
             onClick={() => setShowAdd((s) => !s)}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-gradient-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+            className="inline-flex items-center gap-1 rounded-full bg-gradient-primary px-4 py-2 text-xs font-medium text-primary-foreground"
           >
             <Plus className="h-3.5 w-3.5" /> Custom habit
           </button>
@@ -508,7 +508,7 @@ function HabitsPage() {
                       )}
                       <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
                         <span className="inline-flex items-center gap-1 font-medium text-foreground">
-                          <Flame className="h-3.5 w-3.5 text-warning" />
+                          <Flame className="h-3.5 w-3.5 text-orange-400" />
                           {formatCount(h.current_streak, "day")} streak
                         </span>
                         <span className="inline-flex items-center gap-1">
@@ -626,7 +626,7 @@ function HabitsPage() {
         {categories.map((c: any) => (
           <div key={c} className="space-y-2">
             <p
-              className={`${CATEGORY_COLORS[c] ?? "border border-border bg-surface-strong text-foreground-secondary"} inline-block rounded-md px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em]`}
+              className={`bg-gradient-to-r ${CATEGORY_COLORS[c] ?? "from-slate-500/20 to-slate-500/20 text-slate-300"} inline-block rounded-full bg-clip-padding px-3 py-1 text-xs font-medium uppercase tracking-widest`}
             >
               {c}
             </p>

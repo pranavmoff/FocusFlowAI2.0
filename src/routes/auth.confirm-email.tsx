@@ -29,29 +29,27 @@ function AuthConfirmEmailPage() {
   return (
     <main className="grid min-h-screen place-items-center px-4">
       <div className="w-full max-w-md">
-        <Link to="/" className="mb-8 flex items-center justify-center gap-2.5">
-          <div className="grid h-10 w-10 place-items-center rounded-xl border border-primary/35 bg-violet-deep/80 text-accent shadow-glow">
-            <Brain className="h-5 w-5" />
+        <Link to="/" className="mb-8 flex items-center justify-center gap-2">
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary shadow-glow">
+            <Brain className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="font-display text-xl font-semibold tracking-tight text-foreground">
+          <span className="font-display text-xl font-semibold">
             FocusFlow<span className="text-primary"> AI</span>
           </span>
         </Link>
 
-        <div className="glass-strong rounded-2xl p-8 text-center">
+        <div className="glass-strong rounded-3xl p-8 text-center">
           {(state.status === "ready" || state.status === "confirming") && (
             <>
-              <h1 className="font-display text-lg font-semibold text-foreground">
-                Confirm your email
-              </h1>
-              <p className="mt-2 text-sm text-foreground-secondary">
+              <h1 className="text-lg font-semibold">Confirm your email</h1>
+              <p className="mt-2 text-sm text-muted-foreground">
                 Click below to verify your FocusFlow account and finish creating it.
               </p>
               <button
                 type="button"
                 disabled={state.status === "confirming"}
                 onClick={confirm}
-                className="mt-6 w-full cursor-pointer rounded-lg bg-gradient-primary py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95 disabled:opacity-60"
+                className="mt-6 w-full rounded-full bg-gradient-primary py-3 font-medium text-primary-foreground shadow-glow disabled:opacity-60"
               >
                 {state.status === "confirming" ? "Verifying…" : "Confirm Email"}
               </button>
@@ -67,10 +65,8 @@ function AuthConfirmEmailPage() {
 
           {(state.status === "missing-params" || state.status === "error") && (
             <>
-              <h1 className="font-display text-lg font-semibold text-foreground">
-                Link invalid or expired
-              </h1>
-              <p className="mt-2 text-sm text-foreground-secondary">
+              <h1 className="text-lg font-semibold">Link invalid or expired</h1>
+              <p className="mt-2 text-sm text-muted-foreground">
                 {state.status === "error"
                   ? state.message
                   : "This verification link is missing or incomplete. It may have already been used, or the address may have been copied incorrectly."}
@@ -78,7 +74,7 @@ function AuthConfirmEmailPage() {
               <Link
                 to="/auth"
                 search={{ mode: "signup" }}
-                className="mt-6 block w-full rounded-lg bg-gradient-primary py-3 text-center text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+                className="mt-6 block w-full rounded-full bg-gradient-primary py-3 text-center font-medium text-primary-foreground shadow-glow"
               >
                 Back to Sign Up
               </Link>

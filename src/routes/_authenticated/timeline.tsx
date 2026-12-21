@@ -32,27 +32,27 @@ const CATEGORY_META: Record<TimelineCategory, { label: string; icon: any; badgeC
   activities: {
     label: "Activities",
     icon: Activity,
-    badgeClass: "border border-primary/30 bg-primary/10 text-primary",
+    badgeClass: "bg-primary/15 text-primary",
   },
   goals: {
     label: "Goals",
     icon: Target,
-    badgeClass: "border border-border bg-surface-strong text-foreground",
+    badgeClass: "bg-emerald-500/15 text-emerald-400",
   },
   habits: {
     label: "Habits",
     icon: Repeat,
-    badgeClass: "border border-accent/30 bg-accent/10 text-accent",
+    badgeClass: "bg-violet-500/15 text-violet-300",
   },
   emotions: {
     label: "Emotions",
     icon: Heart,
-    badgeClass: "border border-info/30 bg-info/10 text-info",
+    badgeClass: "bg-pink-500/15 text-pink-300",
   },
   milestones: {
     label: "Milestones",
     icon: Trophy,
-    badgeClass: "border border-warning/35 bg-warning/10 text-warning",
+    badgeClass: "bg-amber-500/15 text-amber-300",
   },
 };
 
@@ -228,7 +228,7 @@ function TimelinePage() {
                 </p>
                 <Link
                   to="/log"
-                  className="mt-4 inline-flex rounded-lg bg-gradient-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+                  className="mt-4 inline-flex rounded-full bg-gradient-primary px-4 py-2 text-xs font-medium text-primary-foreground"
                 >
                   Log first activity
                 </Link>
@@ -256,8 +256,8 @@ function TimelinePage() {
                   const Icon = meta.icon;
                   return (
                     <div key={ev.id} className="relative">
-                      <div className="absolute -left-[35px] grid h-6 w-6 place-items-center rounded-full border border-primary/40 bg-surface-strong text-primary">
-                        <Icon className="h-3 w-3" />
+                      <div className="absolute -left-[35px] grid h-6 w-6 place-items-center rounded-full bg-gradient-primary shadow-glow">
+                        <Icon className="h-3 w-3 text-primary-foreground" />
                       </div>
                       <Card className="glass transition hover:border-primary/40">
                         <CardContent className="space-y-2 p-4">

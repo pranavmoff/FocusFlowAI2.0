@@ -112,7 +112,7 @@ function DnaPage() {
               </div>
               <Link
                 to="/log"
-                className="shrink-0 self-start rounded-lg bg-gradient-primary px-5 py-2 text-xs font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+                className="shrink-0 self-start rounded-full bg-gradient-primary px-5 py-2 text-xs font-medium text-primary-foreground shadow-glow"
               >
                 Log activity
               </Link>
@@ -161,16 +161,12 @@ function DnaPage() {
       {dna && (
         <>
           <Card className="glass overflow-hidden">
-            <div className="border-b border-divider bg-surface-strong p-6">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-primary">
-                Primary profile
-              </p>
-              <h2 className="mt-1 font-display text-4xl font-semibold text-foreground">
-                {dna.primary_profile}
-              </h2>
+            <div className="bg-gradient-primary p-6 text-primary-foreground">
+              <p className="text-xs uppercase tracking-widest opacity-80">Primary profile</p>
+              <h2 className="font-display text-4xl font-bold">{dna.primary_profile}</h2>
             </div>
             <CardContent className="p-6">
-              <p className="leading-relaxed text-foreground-secondary">{dna.description}</p>
+              <p className="leading-relaxed">{dna.description}</p>
             </CardContent>
           </Card>
 
@@ -243,15 +239,15 @@ function DnaPage() {
           </div>
 
           {/* Shareable DNA card */}
-          <div className="overflow-hidden rounded-2xl border border-border">
+          <div className="overflow-hidden rounded-2xl border border-border/60">
             <div
               ref={cardRef}
               className="relative"
               style={{
                 aspectRatio: "1.91/1",
                 padding: 40,
-                color: "#F4EFFB",
-                background: "linear-gradient(145deg, #262033 0%, #171321 55%, #100D18 100%)",
+                color: "#f5f7fb",
+                background: "linear-gradient(135deg, oklch(0.2 0.04 270), oklch(0.16 0.04 220))",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
@@ -260,37 +256,29 @@ function DnaPage() {
                     width: 36,
                     height: 36,
                     borderRadius: 10,
-                    background: "#49375F",
-                    border: "1px solid rgba(155,131,185,0.45)",
+                    background: "linear-gradient(135deg,#34d3a3,#b985ff)",
                     display: "grid",
                     placeItems: "center",
                   }}
                 >
-                  <Brain size={18} color="#F4EFFB" />
+                  <Brain size={18} color="#0f1729" />
                 </div>
-                <span style={{ fontFamily: "Manrope, Inter, sans-serif", fontWeight: 600 }}>
+                <span style={{ fontFamily: "Space Grotesk, Inter, sans-serif", fontWeight: 600 }}>
                   FocusFlow AI
                 </span>
               </div>
               <div
-                style={{
-                  fontFamily: "Geist Mono, monospace",
-                  fontSize: 11,
-                  letterSpacing: 2,
-                  textTransform: "uppercase",
-                  color: "#C3A9D9",
-                }}
+                style={{ fontSize: 12, letterSpacing: 2, textTransform: "uppercase", opacity: 0.7 }}
               >
                 Productivity DNA
               </div>
               <div
                 style={{
-                  fontFamily: "Manrope, Inter, sans-serif",
+                  fontFamily: "Space Grotesk, Inter, sans-serif",
                   fontSize: 48,
                   fontWeight: 700,
                   lineHeight: 1.05,
                   marginTop: 4,
-                  color: "#F4EFFB",
                 }}
               >
                 {dna.primary_profile}
@@ -299,7 +287,7 @@ function DnaPage() {
                 style={{
                   marginTop: 12,
                   fontSize: 13,
-                  color: "#B9AEC9",
+                  opacity: 0.85,
                   maxWidth: 520,
                   lineHeight: 1.5,
                 }}
@@ -307,14 +295,7 @@ function DnaPage() {
                 {String(dna.description).slice(0, 180)}
               </div>
               <div
-                style={{
-                  position: "absolute",
-                  bottom: 16,
-                  right: 24,
-                  fontFamily: "Geist Mono, monospace",
-                  fontSize: 11,
-                  color: "#898093",
-                }}
+                style={{ position: "absolute", bottom: 16, right: 24, fontSize: 11, opacity: 0.6 }}
               >
                 focusflow.ai
               </div>

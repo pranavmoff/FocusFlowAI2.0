@@ -53,7 +53,7 @@ function Coach() {
 
   const greetingText = useMemo(() => {
     const addressee = firstName ?? "there";
-    return `Hi ${addressee}, I'm your FocusFlow coach. I have context from your last 30 days of logged activity. Ask about focus patterns, distractions, or priorities for tomorrow.`;
+    return `Hey ${addressee}, I'm your FocusFlow coach. I've read your last 30 days of activity. Ask me anything about your focus, distractions, or how to level up.`;
   }, [firstName]);
 
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -268,15 +268,11 @@ function Coach() {
   return (
     <div className="mx-auto flex h-[calc(100vh-6rem)] max-w-3xl flex-col pb-20 md:pb-0">
       <div className="mb-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-          AI Coach
-        </p>
-        <h1 className="font-display text-3xl font-semibold text-foreground">
-          Grounded in your data
-        </h1>
+        <p className="text-xs uppercase tracking-widest text-muted-foreground">AI Coach</p>
+        <h1 className="font-display text-3xl font-semibold">Grounded in your data</h1>
       </div>
 
-      <div className="glass flex-1 overflow-y-auto rounded-2xl p-4" aria-live="polite">
+      <div className="glass flex-1 overflow-y-auto rounded-3xl p-4" aria-live="polite">
         <div className="space-y-4">
           {displayedMessages.map((m) => {
             const isThisStreaming = loading && m.id === streamingId;
@@ -356,8 +352,9 @@ function Coach() {
               type="button"
               onClick={() => send(s)}
               disabled={loading}
-              className="cursor-pointer rounded-lg border border-border bg-surface px-3 py-1.5 text-xs text-foreground-secondary transition hover:border-primary/45 hover:text-foreground disabled:opacity-50"
+              className="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs transition hover:bg-surface disabled:opacity-50"
             >
+              <Sparkles className="mr-1 inline h-3 w-3 text-primary" aria-hidden="true" />
               {s}
             </button>
           ))}
@@ -377,7 +374,7 @@ function Coach() {
           placeholder="Ask anything about your week…"
           aria-label="Message AI Coach"
           disabled={loading}
-          className="flex-1 rounded-xl border border-border bg-background-secondary px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring disabled:opacity-60"
+          className="flex-1 rounded-full border border-border bg-surface/60 px-5 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring disabled:opacity-60"
         />
         {loading ? (
           <button
@@ -385,7 +382,7 @@ function Coach() {
             onClick={stopStreaming}
             aria-label="Stop response"
             title="Stop response"
-            className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-xl border border-border bg-surface text-foreground transition hover:bg-surface-strong"
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-border bg-surface text-foreground transition hover:bg-surface-strong"
           >
             <Square className="h-4 w-4 fill-current" />
           </button>
@@ -394,7 +391,7 @@ function Coach() {
             type="submit"
             disabled={!input.trim()}
             aria-label="Send message"
-            className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-xl bg-gradient-primary text-primary-foreground shadow-glow transition hover:opacity-95 disabled:opacity-50"
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-primary text-primary-foreground shadow-glow disabled:opacity-50"
           >
             <Send className="h-4 w-4" />
           </button>

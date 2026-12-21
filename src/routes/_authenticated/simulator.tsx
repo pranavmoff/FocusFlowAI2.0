@@ -81,14 +81,14 @@ function SimulatorPage() {
           <CardContent className="space-y-4 p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-surface-strong text-primary">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface-strong text-primary">
                   <Lock className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-foreground">
+                  <h2 className="font-display text-lg font-semibold">
                     AI prediction locked until {formatCount(requiredDays, "day")} collected
                   </h2>
-                  <p className="mt-1 text-sm text-foreground-secondary">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     We require at least {formatCount(requiredDays, "active day")} of logged
                     activities over the last 30 days so predictions reflect your real baseline
                     patterns rather than short-term noise.
@@ -97,7 +97,7 @@ function SimulatorPage() {
               </div>
               <Link
                 to="/log"
-                className="shrink-0 rounded-lg bg-gradient-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+                className="shrink-0 rounded-full bg-gradient-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-glow"
               >
                 Log activity
               </Link>

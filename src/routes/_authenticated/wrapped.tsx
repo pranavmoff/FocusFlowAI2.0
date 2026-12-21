@@ -92,7 +92,7 @@ function WrappedPage() {
               </div>
               <Link
                 to="/log"
-                className="shrink-0 self-start rounded-lg bg-gradient-primary px-5 py-2 text-xs font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+                className="shrink-0 self-start rounded-full bg-gradient-primary px-5 py-2 text-xs font-medium text-primary-foreground shadow-glow"
               >
                 Log activity
               </Link>
@@ -122,22 +122,20 @@ function WrappedPage() {
         <>
           <div
             ref={cardRef}
-            className="relative overflow-hidden rounded-2xl border border-[#342C40] p-8 text-[#F4EFFB]"
-            style={{
-              background: "linear-gradient(145deg, #262033 0%, #171321 55%, #100D18 100%)",
-            }}
+            className="relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-[#1a1140] via-[#0f1729] to-[#0a0f1f] p-8 text-foreground"
           >
+            <div className="absolute inset-0 -z-10 bg-gradient-aurora opacity-30" />
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-xl border border-[#9B83B9]/40 bg-[#49375F] text-[#C3A9D9]">
-                <Gift className="h-5 w-5" />
+              <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary shadow-glow">
+                <Gift className="h-5 w-5 text-primary-foreground" />
               </div>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C3A9D9]">
+                <p className="text-[10px] uppercase tracking-widest text-primary">
                   Your{" "}
                   {period === "year" ? "Annual" : period === "quarter" ? "Quarterly" : "Monthly"}{" "}
                   Wrapped
                 </p>
-                <p className="font-display text-2xl font-semibold text-[#F4EFFB]">FocusFlow AI</p>
+                <p className="font-display text-2xl">FocusFlow AI</p>
               </div>
             </div>
 
@@ -192,20 +190,20 @@ function WrappedPage() {
               />
             </div>
 
-            <div className="mt-6 flex items-center justify-between rounded-xl border border-[#342C40] bg-[#1C1727]/80 p-4">
+            <div className="mt-6 flex items-center justify-between rounded-2xl bg-surface/40 p-4">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#898093]">
+                <p className="text-xs uppercase tracking-widest text-muted-foreground">
                   Consistency growth
                 </p>
-                <p className="mt-1 font-display text-2xl font-semibold tabular-nums text-[#F4EFFB]">
+                <p className="mt-1 font-display text-2xl">
                   {data.growth!.consistencyFrom}% → {data.growth!.consistencyTo}%
                 </p>
               </div>
-              <TrendingUp className="h-6 w-6 text-[#C3A9D9]" />
+              <TrendingUp className="h-6 w-6 text-success" />
             </div>
 
-            <p className="mt-6 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-[#898093]">
-              focusflow.ai · Productivity intelligence
+            <p className="mt-6 text-center text-[10px] uppercase tracking-widest text-muted-foreground">
+              focusflow.ai · Personal growth intelligence
             </p>
           </div>
 
@@ -253,15 +251,13 @@ function BigStat({
   tone?: "primary" | "accent";
 }) {
   const c =
-    tone === "primary" ? "text-[#C3A9D9]" : tone === "accent" ? "text-[#9B83B9]" : "text-[#F4EFFB]";
+    tone === "primary" ? "text-primary" : tone === "accent" ? "text-accent" : "text-foreground";
   return (
-    <Card className="border-[#342C40] bg-[#1C1727]/90 text-[#F4EFFB] shadow-none">
+    <Card className="glass">
       <CardContent className="p-5">
         <Icon className={`h-5 w-5 ${c}`} />
-        <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#898093]">
-          {label}
-        </p>
-        <p className={`mt-1 font-display text-3xl font-semibold tabular-nums ${c}`}>{value}</p>
+        <p className="mt-3 text-[10px] uppercase tracking-widest text-muted-foreground">{label}</p>
+        <p className={`mt-1 font-display text-3xl font-semibold ${c}`}>{value}</p>
       </CardContent>
     </Card>
   );
@@ -277,11 +273,11 @@ function InfoTile({
   tone?: "good" | "warn";
 }) {
   const cls =
-    tone === "good" ? "text-[#C3A9D9]" : tone === "warn" ? "text-[#D4B07C]" : "text-[#F4EFFB]";
+    tone === "good" ? "text-success" : tone === "warn" ? "text-warning" : "text-foreground";
   return (
-    <div className="rounded-xl border border-[#342C40] bg-[#1C1727]/75 p-4">
-      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#898093]">{label}</p>
-      <p className={`mt-1 font-display text-lg tabular-nums ${cls}`}>{value}</p>
+    <div className="rounded-2xl border border-border/40 bg-surface/40 p-4">
+      <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{label}</p>
+      <p className={`mt-1 font-display text-lg ${cls}`}>{value}</p>
     </div>
   );
 }

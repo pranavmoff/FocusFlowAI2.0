@@ -205,7 +205,7 @@ function TasksPage() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-gradient-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+          className="inline-flex items-center gap-1 rounded-full bg-gradient-primary px-4 py-2 text-xs font-medium text-primary-foreground"
         >
           <Plus className="h-3.5 w-3.5" /> New task
         </button>
@@ -245,7 +245,7 @@ function TasksPage() {
       </section>
 
       {/* Dedicated Completed Tasks section */}
-      <section className="glass space-y-3 rounded-2xl p-5">
+      <section className="glass space-y-3 rounded-3xl p-5">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
@@ -502,10 +502,10 @@ function TasksPage() {
 function TaskCard({ task, busy, onToggle, onSub, onDelete }: any) {
   const priColor =
     task.priority === "high"
-      ? "text-destructive"
+      ? "text-red-400"
       : task.priority === "medium"
-        ? "text-warning"
-        : "text-primary";
+        ? "text-yellow-400"
+        : "text-emerald-400";
   return (
     <div
       className={`glass rounded-2xl p-4 ${task.completed ? "border-border/40 bg-surface/35" : ""}`}

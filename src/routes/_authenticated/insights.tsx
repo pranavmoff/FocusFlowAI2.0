@@ -44,15 +44,15 @@ export const Route = createFileRoute("/_authenticated/insights")({
 type Period = "weekly" | "monthly" | "yearly";
 
 const CATEGORY_COLORS: Record<string, string> = {
-  learning: "var(--chart-1)",
-  work: "var(--chart-2)",
-  fitness: "var(--chart-3)",
-  wellness: "var(--info)",
-  entertainment: "var(--chart-4)",
-  personal: "var(--chart-neutral)",
-  social: "var(--lavender-muted)",
-  sleep: "var(--violet-deep)",
-  other: "var(--muted-foreground)",
+  learning: "oklch(0.74 0.17 165)",
+  work: "oklch(0.68 0.19 295)",
+  fitness: "oklch(0.78 0.15 200)",
+  wellness: "oklch(0.8 0.12 320)",
+  entertainment: "oklch(0.7 0.16 60)",
+  personal: "oklch(0.7 0.025 260)",
+  social: "oklch(0.7 0.15 240)",
+  sleep: "oklch(0.55 0.04 265)",
+  other: "oklch(0.55 0.025 265)",
 };
 
 function ReportsPage() {
@@ -101,7 +101,7 @@ function ReportsPage() {
                 .catch(() => toast.error("Couldn't regenerate report. Please try again."));
             }}
             disabled={q.isFetching}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-glow disabled:opacity-50"
           >
             {q.isFetching ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -113,16 +113,16 @@ function ReportsPage() {
         </div>
       </div>
 
-      <div className="glass inline-flex rounded-lg p-1">
+      <div className="glass inline-flex rounded-full p-1">
         {(["weekly", "monthly", "yearly"] as Period[]).map((p) => (
           <button
             key={p}
             type="button"
             aria-pressed={period === p}
             onClick={() => setPeriod(p)}
-            className={`cursor-pointer rounded-md px-5 py-2 text-sm font-medium capitalize transition ${
+            className={`rounded-full px-5 py-2 text-sm font-medium capitalize transition ${
               period === p
-                ? "bg-surface-strong text-foreground shadow-xs"
+                ? "bg-gradient-primary text-primary-foreground shadow-glow"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -166,9 +166,9 @@ function ReportView({ data, period }: { data: any; period: Period }) {
   const { totals, byCategory, topActivities, series, narrative, range } = data;
   const pieData = byCategory.filter((c: any) => c.hours > 0);
   const prodSplit = [
-    { name: "Productive", value: totals.productiveHours, color: "var(--chart-1)" },
-    { name: "Unproductive", value: totals.unproductiveHours, color: "var(--chart-5)" },
-    { name: "Neutral", value: totals.neutralHours, color: "var(--chart-neutral)" },
+    { name: "Productive", value: totals.productiveHours, color: "oklch(0.74 0.17 165)" },
+    { name: "Unproductive", value: totals.unproductiveHours, color: "oklch(0.66 0.22 25)" },
+    { name: "Neutral", value: totals.neutralHours, color: "oklch(0.55 0.025 265)" },
   ].filter((d) => d.value > 0);
   const nonZeroSeriesDays = series.filter(
     (s: any) => s.productive > 0 || s.unproductive > 0,
@@ -177,22 +177,17 @@ function ReportView({ data, period }: { data: any; period: Period }) {
 
   return (
     <>
-      <div className="glass-strong relative overflow-hidden rounded-2xl p-6">
+      <div className="glass-strong relative overflow-hidden rounded-3xl p-6">
+        <div className="absolute inset-0 -z-10 bg-gradient-aurora opacity-50" />
         <div className="flex items-start gap-3">
-          <div className="rounded-lg border border-primary/25 bg-surface-strong p-2 text-primary">
-            <Sparkles className="h-5 w-5" />
+          <div className="rounded-xl bg-gradient-primary p-2 shadow-glow">
+            <Sparkles className="h-5 w-5 text-primary-foreground" />
           </div>
           <div className="flex-1">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-primary">
-              AI {period} report
-            </p>
-            <h2 className="mt-1 font-display text-2xl font-semibold text-foreground">
-              {narrative.headline}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">
-              {narrative.summary}
-            </p>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+            <p className="text-xs uppercase tracking-widest text-primary">AI {period} report</p>
+            <h2 className="mt-1 font-display text-2xl">{narrative.headline}</h2>
+            <p className="mt-2 text-sm text-muted-foreground">{narrative.summary}</p>
+            <p className="mt-3 text-[11px] uppercase tracking-widest text-muted-foreground">
               {range.startLabel} → {range.endLabel}
             </p>
           </div>
@@ -244,22 +239,30 @@ function ReportView({ data, period }: { data: any; period: Period }) {
               <AreaChart data={series} margin={{ top: 12, right: 16, left: 0, bottom: 4 }}>
                 <defs>
                   <linearGradient id="gP" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.48} />
-                    <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0} />
+                    <stop offset="0%" stopColor="oklch(0.74 0.17 165)" stopOpacity={0.7} />
+                    <stop offset="100%" stopColor="oklch(0.74 0.17 165)" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="gU" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--chart-5)" stopOpacity={0.42} />
-                    <stop offset="100%" stopColor="var(--chart-5)" stopOpacity={0} />
+                    <stop offset="0%" stopColor="oklch(0.66 0.22 25)" stopOpacity={0.6} />
+                    <stop offset="100%" stopColor="oklch(0.66 0.22 25)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
-                <XAxis dataKey="label" stroke="var(--chart-axis)" fontSize={11} minTickGap={16} />
-                <YAxis stroke="var(--chart-axis)" fontSize={11} unit="h" width={42} />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="color-mix(in oklab, currentColor 10%, transparent)"
+                />
+                <XAxis
+                  dataKey="label"
+                  stroke="var(--muted-foreground)"
+                  fontSize={11}
+                  minTickGap={16}
+                />
+                <YAxis stroke="var(--muted-foreground)" fontSize={11} unit="h" width={42} />
                 <Tooltip
                   contentStyle={{
-                    background: "var(--chart-tooltip-bg)",
-                    border: "1px solid var(--chart-tooltip-border)",
-                    borderRadius: 10,
+                    background: "var(--popover)",
+                    border: "1px solid var(--border)",
+                    borderRadius: 12,
                     color: "var(--foreground)",
                   }}
                   formatter={(v: any) => `${v}h`}
@@ -269,7 +272,7 @@ function ReportView({ data, period }: { data: any; period: Period }) {
                   type="monotone"
                   dataKey="productive"
                   name="Productive"
-                  stroke="var(--chart-1)"
+                  stroke="oklch(0.74 0.17 165)"
                   fill="url(#gP)"
                   strokeWidth={2}
                   dot={{ r: nonZeroSeriesDays <= 2 ? 4 : 2.5, strokeWidth: 1.5 }}
@@ -279,7 +282,7 @@ function ReportView({ data, period }: { data: any; period: Period }) {
                   type="monotone"
                   dataKey="unproductive"
                   name="Unproductive"
-                  stroke="var(--chart-5)"
+                  stroke="oklch(0.66 0.22 25)"
                   fill="url(#gU)"
                   strokeWidth={2}
                   dot={{ r: nonZeroSeriesDays <= 2 ? 4 : 2.5, strokeWidth: 1.5 }}
@@ -411,9 +414,12 @@ function ReportView({ data, period }: { data: any; period: Period }) {
                     item?.payload?.minutes != null ? formatDuration(item.payload.minutes) : `${_v}h`
                   }
                 />
-                <Bar dataKey="hours" radius={[0, 6, 6, 0]} maxBarSize={32} minPointSize={4}>
+                <Bar dataKey="hours" radius={[0, 8, 8, 0]} maxBarSize={32} minPointSize={4}>
                   {topActivities.map((a: any, i: number) => (
-                    <Cell key={i} fill={a.productive ? "var(--chart-1)" : "var(--chart-5)"} />
+                    <Cell
+                      key={i}
+                      fill={a.productive ? "oklch(0.74 0.17 165)" : "oklch(0.66 0.22 25 / 70%)"}
+                    />
                   ))}
                 </Bar>
               </BarChart>

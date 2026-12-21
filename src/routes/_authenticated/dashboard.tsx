@@ -103,14 +103,12 @@ function Dashboard() {
     <div className="mx-auto max-w-6xl space-y-6 pb-24">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-            Your week
-          </p>
-          <h1 className="font-display text-3xl font-semibold text-foreground">Dashboard</h1>
+          <p className="text-xs uppercase tracking-widest text-muted-foreground">Your week</p>
+          <h1 className="font-display text-3xl font-semibold">Dashboard</h1>
         </div>
         <Link
           to="/log"
-          className="rounded-lg bg-gradient-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+          className="rounded-full bg-gradient-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-glow"
         >
           + Add activity
         </Link>
@@ -118,24 +116,24 @@ function Dashboard() {
 
       {!hasData ? (
         <div className="space-y-6">
-          <div className="glass-strong relative overflow-hidden rounded-2xl p-8">
+          <div className="glass-strong relative overflow-hidden rounded-3xl p-8">
+            <div className="absolute inset-0 -z-10 bg-gradient-aurora opacity-40" />
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-xl space-y-2">
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background-secondary px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-primary">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                  Getting started
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Welcome to FocusFlow AI
                 </span>
-                <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">
+                <h2 className="font-display text-2xl font-semibold md:text-3xl">
                   Start by logging your first activity
                 </h2>
-                <p className="text-sm leading-relaxed text-foreground-secondary">
-                  Rather than showing empty zero-score charts, your workspace populates once you
-                  record your first session of deep work, learning, fitness, or wellness.
+                <p className="text-sm text-muted-foreground">
+                  Rather than showing empty zero-score charts, your workspace adapts once you log
+                  your first session of deep work, learning, fitness, or wellness.
                 </p>
               </div>
               <Link
                 to="/log"
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-gradient-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:scale-[1.02]"
               >
                 Log your first activity
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -143,22 +141,22 @@ function Dashboard() {
             </div>
 
             <div className="mt-8 grid gap-4 md:grid-cols-3">
-              <div className="rounded-xl border border-divider bg-background-secondary p-4">
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-primary">
+              <div className="rounded-2xl border border-border/60 bg-surface/60 p-4">
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary">
                   Step 1
                 </p>
-                <p className="mt-1 font-medium text-foreground">Track time in under 15 seconds</p>
-                <p className="mt-1 text-xs leading-relaxed text-foreground-secondary">
+                <p className="mt-1 font-medium">Track time in under 15 seconds</p>
+                <p className="mt-1 text-xs text-muted-foreground">
                   Pick a category and duration—FocusFlow validates against a 24-hour daily cap.
                 </p>
               </div>
-              <div className="rounded-xl border border-divider bg-background-secondary p-4">
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-primary">
+              <div className="rounded-2xl border border-border/60 bg-surface/60 p-4">
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary">
                   Step 2
                 </p>
-                <p className="mt-1 font-medium text-foreground">Set goals &amp; daily habits</p>
-                <p className="mt-1 text-xs leading-relaxed text-foreground-secondary">
-                  Goals calculate progress from matching logs and scheduled habits build streaks.
+                <p className="mt-1 font-medium">Set goals & daily habits</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Goals auto-track matching activities and scheduled habits build reliable streaks.
                 </p>
                 <div className="mt-3 flex gap-3 text-xs">
                   <Link to="/habits" className="text-primary underline-offset-4 hover:underline">
@@ -169,24 +167,22 @@ function Dashboard() {
                   </Link>
                 </div>
               </div>
-              <div className="rounded-xl border border-divider bg-background-secondary p-4">
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-primary">
+              <div className="rounded-2xl border border-border/60 bg-surface/60 p-4">
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary">
                   Step 3
                 </p>
-                <p className="mt-1 font-medium text-foreground">Use AI Coach &amp; DNA</p>
-                <p className="mt-1 text-xs leading-relaxed text-foreground-secondary">
-                  Once activities are logged, your FocusFlow Score and AI Coach reflect your data.
+                <p className="mt-1 font-medium">Unlock AI Coach & DNA</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Once activities are logged, your FocusFlow Score and AI Coach personalize to you.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="glass rounded-2xl p-6">
-            <h3 className="font-display text-lg font-semibold text-foreground">
-              Feature unlock roadmap
-            </h3>
-            <p className="text-xs text-foreground-secondary">
-              Additional analysis models activate as you accumulate tracked active days.
+          <div className="glass rounded-3xl p-6">
+            <h3 className="font-display text-lg font-semibold">Feature unlock roadmap</h3>
+            <p className="text-xs text-muted-foreground">
+              Deeper models activate automatically as you accumulate real active days.
             </p>
             <div className="mt-4 grid gap-4 md:grid-cols-3">
               {[
@@ -203,20 +199,20 @@ function Dashboard() {
                 {
                   title: "FocusFlow Wrapped",
                   days: 30,
-                  desc: "Exportable monthly, quarterly & annual summary.",
+                  desc: "Shareable monthly, quarterly & annual deep-dive.",
                 },
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="space-y-2 rounded-xl border border-divider bg-background-secondary p-4"
+                  className="rounded-2xl border border-border/60 bg-surface/40 p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-foreground">{item.title}</span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-muted-foreground">
+                    <span className="font-semibold text-foreground">{item.title}</span>
+                    <span className="inline-flex items-center gap-1 text-muted-foreground">
                       <Lock className="h-3 w-3" aria-hidden="true" /> 0/{item.days} days
                     </span>
                   </div>
-                  <p className="text-xs text-foreground-secondary">{item.desc}</p>
+                  <p className="text-xs text-muted-foreground">{item.desc}</p>
                   <Progress value={0} />
                 </div>
               ))}
@@ -227,41 +223,38 @@ function Dashboard() {
         <>
           <div className="grid gap-4 lg:grid-cols-3">
             {/* FocusFlow score hero */}
-            <div className="glass-strong relative overflow-hidden rounded-2xl p-6">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            <div className="glass-strong relative overflow-hidden rounded-3xl p-6">
+              <div className="absolute inset-0 -z-10 bg-gradient-aurora opacity-50" />
+              <p className="text-xs uppercase tracking-widest text-muted-foreground">
                 FocusFlow Score
               </p>
-              <p className="mt-2 font-display text-7xl font-semibold tabular-nums text-accent">
+              <p className="mt-2 font-display text-7xl font-semibold text-gradient">
                 {m.focusFlowScore}
               </p>
-              <p className="mt-1 text-xs text-foreground-secondary">
-                Last 7 days · focus, consistency &amp; wellness blend
+              <p className="mt-1 text-xs text-muted-foreground">
+                last 7 days · your blended focus + consistency + wellness signal
               </p>
-              <div className="mt-5 flex items-center gap-2 rounded-lg border border-divider bg-background-secondary p-3">
+              <div className="mt-5 flex items-center gap-2 rounded-xl bg-surface/60 p-3">
                 <Flame className="h-4 w-4 text-warning" />
-                <p className="text-sm text-foreground">
-                  <span className="font-mono font-semibold tabular-nums">{d.streak}</span>{" "}
-                  {pluralize(d.streak, "day")} productive streak
+                <p className="text-sm">
+                  <span className="font-semibold">{d.streak}</span> {pluralize(d.streak, "day")}{" "}
+                  productive streak
                 </p>
               </div>
             </div>
 
             {/* Persona */}
-            <div className="glass rounded-2xl p-6">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            <div className="glass rounded-3xl p-6">
+              <p className="text-xs uppercase tracking-widest text-muted-foreground">
                 Your persona
               </p>
-              <p className="mt-2 font-display text-2xl font-semibold text-foreground">
-                {d.persona.name}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">
-                {d.persona.reason}
-              </p>
+              <p className="mt-2 font-display text-2xl text-gradient">{d.persona.name}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{d.persona.reason}</p>
               <Link
                 to="/insights"
-                className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                className="mt-5 inline-flex items-center gap-1 text-sm text-primary"
               >
-                Open reports →
+                See AI insights →
               </Link>
             </div>
 
@@ -279,9 +272,7 @@ function Dashboard() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="glass min-w-0 overflow-hidden rounded-2xl p-5">
-              <h3 className="font-display text-lg font-semibold text-foreground">
-                Weekly trend · last 14 days
-              </h3>
+              <h3 className="font-display text-lg">Weekly trend · last 14 days</h3>
               <p className="text-xs text-muted-foreground">Hours per category, per day</p>
               <div className="mt-4 h-72 w-full min-w-0">
                 {nonZeroTrendDays === 0 ? (
@@ -293,36 +284,35 @@ function Dashboard() {
                     <AreaChart data={days} margin={{ top: 12, right: 16, left: 0, bottom: 4 }}>
                       <defs>
                         <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.42} />
-                          <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0} />
+                          <stop offset="0%" stopColor="oklch(0.74 0.17 165)" stopOpacity={0.65} />
+                          <stop offset="100%" stopColor="oklch(0.74 0.17 165)" stopOpacity={0} />
                         </linearGradient>
                         <linearGradient id="gFit" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="var(--chart-2)" stopOpacity={0.34} />
-                          <stop offset="100%" stopColor="var(--chart-2)" stopOpacity={0} />
+                          <stop offset="0%" stopColor="oklch(0.78 0.15 200)" stopOpacity={0.45} />
+                          <stop offset="100%" stopColor="oklch(0.78 0.15 200)" stopOpacity={0} />
                         </linearGradient>
                         <linearGradient id="gWell" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="var(--chart-3)" stopOpacity={0.32} />
-                          <stop offset="100%" stopColor="var(--chart-3)" stopOpacity={0} />
+                          <stop offset="0%" stopColor="oklch(0.8 0.12 320)" stopOpacity={0.4} />
+                          <stop offset="100%" stopColor="oklch(0.8 0.12 320)" stopOpacity={0} />
                         </linearGradient>
                         <linearGradient id="gEnt" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="var(--chart-4)" stopOpacity={0.28} />
-                          <stop offset="100%" stopColor="var(--chart-4)" stopOpacity={0} />
+                          <stop offset="0%" stopColor="oklch(0.7 0.16 60)" stopOpacity={0.35} />
+                          <stop offset="100%" stopColor="oklch(0.7 0.16 60)" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="oklch(1 0 0 / 6%)" />
                       <XAxis
                         dataKey="date"
-                        stroke="var(--chart-axis)"
+                        stroke="oklch(0.7 0.025 260)"
                         fontSize={11}
                         minTickGap={18}
                       />
-                      <YAxis stroke="var(--chart-axis)" fontSize={11} unit="h" width={40} />
+                      <YAxis stroke="oklch(0.7 0.025 260)" fontSize={11} unit="h" width={40} />
                       <Tooltip
                         contentStyle={{
-                          background: "var(--chart-tooltip-bg)",
-                          border: "1px solid var(--chart-tooltip-border)",
-                          borderRadius: 10,
-                          color: "var(--foreground)",
+                          background: "oklch(0.22 0.024 265)",
+                          border: "1px solid oklch(1 0 0 / 10%)",
+                          borderRadius: 12,
                         }}
                         formatter={(v: any) => `${v}h`}
                       />
@@ -331,7 +321,7 @@ function Dashboard() {
                         type="monotone"
                         dataKey="learning"
                         name="Learning & Work"
-                        stroke="var(--chart-1)"
+                        stroke="oklch(0.74 0.17 165)"
                         fill="url(#gL)"
                         strokeWidth={2}
                         dot={{ r: nonZeroTrendDays <= 2 ? 3.5 : 2 }}
@@ -341,7 +331,7 @@ function Dashboard() {
                         type="monotone"
                         dataKey="fitness"
                         name="Fitness"
-                        stroke="var(--chart-2)"
+                        stroke="oklch(0.78 0.15 200)"
                         fill="url(#gFit)"
                         strokeWidth={2}
                         dot={{ r: nonZeroTrendDays <= 2 ? 3.5 : 2 }}
@@ -351,7 +341,7 @@ function Dashboard() {
                         type="monotone"
                         dataKey="wellness"
                         name="Wellness"
-                        stroke="var(--chart-3)"
+                        stroke="oklch(0.8 0.12 320)"
                         fill="url(#gWell)"
                         strokeWidth={2}
                         dot={{ r: nonZeroTrendDays <= 2 ? 3.5 : 2 }}
@@ -361,7 +351,7 @@ function Dashboard() {
                         type="monotone"
                         dataKey="entertainment"
                         name="Entertainment"
-                        stroke="var(--chart-4)"
+                        stroke="oklch(0.7 0.16 60)"
                         fill="url(#gEnt)"
                         strokeWidth={2}
                         dot={{ r: nonZeroTrendDays <= 2 ? 3.5 : 2 }}
@@ -374,9 +364,7 @@ function Dashboard() {
             </div>
 
             <div className="glass min-w-0 overflow-hidden rounded-2xl p-5">
-              <h3 className="font-display text-lg font-semibold text-foreground">
-                Monthly trend · last 4 weeks
-              </h3>
+              <h3 className="font-display text-lg">Monthly trend · last 4 weeks</h3>
               <p className="text-xs text-muted-foreground">Constructive hours per week</p>
               <div className="mt-4 h-72 w-full min-w-0">
                 {!hasWeeklyData ? (
@@ -386,22 +374,21 @@ function Dashboard() {
                 ) : (
                   <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                     <BarChart data={weeks} margin={{ top: 12, right: 16, left: 0, bottom: 4 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
-                      <XAxis dataKey="label" stroke="var(--chart-axis)" fontSize={11} />
-                      <YAxis stroke="var(--chart-axis)" fontSize={11} unit="h" width={40} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="oklch(1 0 0 / 6%)" />
+                      <XAxis dataKey="label" stroke="oklch(0.7 0.025 260)" fontSize={11} />
+                      <YAxis stroke="oklch(0.7 0.025 260)" fontSize={11} unit="h" width={40} />
                       <Tooltip
                         contentStyle={{
-                          background: "var(--chart-tooltip-bg)",
-                          border: "1px solid var(--chart-tooltip-border)",
-                          borderRadius: 10,
-                          color: "var(--foreground)",
+                          background: "oklch(0.22 0.024 265)",
+                          border: "1px solid oklch(1 0 0 / 10%)",
+                          borderRadius: 12,
                         }}
                         formatter={(v: any) => `${v}h`}
                       />
                       <Bar
                         dataKey="hours"
-                        fill="var(--chart-1)"
-                        radius={[6, 6, 0, 0]}
+                        fill="oklch(0.74 0.17 165)"
+                        radius={[8, 8, 0, 0]}
                         maxBarSize={48}
                       />
                     </BarChart>
@@ -414,21 +401,18 @@ function Dashboard() {
           <div className="glass rounded-2xl p-5">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="rounded-lg border border-primary/25 bg-surface-strong p-2 text-primary">
-                  <Brain className="h-5 w-5" />
+                <div className="rounded-xl bg-gradient-primary p-2">
+                  <Brain className="h-5 w-5 text-primary-foreground" />
                 </div>
                 <div>
-                  <h3 className="font-display text-lg font-semibold text-foreground">AI Reports</h3>
-                  <p className="text-xs text-foreground-secondary">
-                    Weekly and monthly breakdowns computed from your logged activity
+                  <h3 className="font-display text-lg">AI Insights</h3>
+                  <p className="text-xs text-muted-foreground">
+                    Weekly + monthly reports generated from your activity
                   </p>
                 </div>
               </div>
-              <Link
-                to="/insights"
-                className="rounded-lg border border-border bg-background-secondary px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary/45 hover:bg-surface-strong"
-              >
-                Open reports
+              <Link to="/insights" className="rounded-full border border-border px-4 py-2 text-sm">
+                Open insights
               </Link>
             </div>
           </div>
@@ -452,14 +436,10 @@ function HourCard({
   const c =
     tone === "primary" ? "text-primary" : tone === "accent" ? "text-accent" : "text-foreground";
   return (
-    <div className="glass rounded-xl p-4">
+    <div className="glass rounded-2xl p-4">
       <Icon className={`h-4 w-4 ${c}`} />
-      <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-        {label}
-      </p>
-      <p className={`mt-1 font-display text-xl font-semibold tabular-nums ${c}`}>
-        {formatDuration(min)}
-      </p>
+      <p className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground">{label}</p>
+      <p className={`mt-1 font-display text-xl font-semibold ${c}`}>{formatDuration(min)}</p>
     </div>
   );
 }

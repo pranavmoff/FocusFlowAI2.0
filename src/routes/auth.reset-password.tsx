@@ -43,23 +43,23 @@ function ResetPasswordPage() {
   return (
     <main className="grid min-h-screen place-items-center px-4">
       <div className="w-full max-w-md">
-        <div className="mb-8 flex items-center justify-center gap-2.5">
-          <div className="grid h-10 w-10 place-items-center rounded-xl border border-primary/35 bg-violet-deep/80 text-accent shadow-glow">
-            <Brain className="h-5 w-5" />
+        <div className="mb-8 flex items-center justify-center gap-2">
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary shadow-glow">
+            <Brain className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="font-display text-xl font-semibold tracking-tight text-foreground">
+          <span className="font-display text-xl font-semibold">
             FocusFlow<span className="text-primary"> AI</span>
           </span>
         </div>
-        <div className="glass-strong rounded-2xl p-8">
-          <h1 className="font-display text-lg font-semibold text-foreground">Set a new password</h1>
-          <p className="mt-1 text-sm text-foreground-secondary">
-            Choose a strong password you haven&apos;t used before. At least 8 characters, with
-            uppercase, lowercase, a number, and a symbol.
+        <div className="glass-strong rounded-3xl p-8">
+          <h1 className="text-lg font-semibold">Set a new password</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Choose a strong password you haven't used before. At least 8 characters, with uppercase,
+            lowercase, a number, and a symbol.
           </p>
 
           {hasSession === false && (
-            <p className="mt-4 rounded-lg border border-border bg-background-secondary p-3 text-xs text-foreground-secondary">
+            <p className="mt-4 rounded-xl border border-border bg-surface/60 p-3 text-xs text-muted-foreground">
               Your reset link may have expired. Request a new one from the sign in page.
             </p>
           )}
@@ -83,7 +83,7 @@ function ResetPasswordPage() {
             />
             <button
               disabled={loading || hasSession === false}
-              className="w-full cursor-pointer rounded-lg bg-gradient-primary py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95 disabled:opacity-60"
+              className="w-full rounded-full bg-gradient-primary py-3 font-medium text-primary-foreground shadow-glow disabled:opacity-60"
             >
               {loading ? "…" : "Update password"}
             </button>
@@ -97,7 +97,7 @@ function ResetPasswordPage() {
 function Field({ label, value, onChange, type = "text", required, minLength }: any) {
   return (
     <label className="block">
-      <span className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+      <span className="mb-1.5 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
         {label}
       </span>
       <input
@@ -107,7 +107,7 @@ function Field({ label, value, onChange, type = "text", required, minLength }: a
         required={required}
         minLength={minLength}
         placeholder="••••••••"
-        className="w-full rounded-lg border border-border bg-background-secondary px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring"
+        className="w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-ring"
       />
     </label>
   );

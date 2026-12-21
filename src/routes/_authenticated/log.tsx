@@ -360,18 +360,18 @@ function LogPage() {
         </p>
       </div>
 
-      <form onSubmit={onAdd} noValidate className="glass-strong space-y-4 rounded-2xl p-6">
+      <form onSubmit={onAdd} noValidate className="glass-strong space-y-4 rounded-3xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+          <span className="text-xs uppercase tracking-widest text-muted-foreground">
             Entry type
           </span>
-          <div className="inline-flex rounded-lg border border-border bg-background-secondary p-0.5 text-xs">
+          <div className="inline-flex rounded-full border border-border/70 bg-surface/60 p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setIsAdjustment(false)}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-3 py-1 transition ${
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
                 !isAdjustment
-                  ? "bg-surface-strong font-medium text-foreground shadow-xs"
+                  ? "bg-gradient-primary font-medium text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -380,9 +380,9 @@ function LogPage() {
             <button
               type="button"
               onClick={() => setIsAdjustment(true)}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-3 py-1 transition ${
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
                 isAdjustment
-                  ? "bg-warning/15 font-medium text-warning"
+                  ? "bg-warning/20 font-medium text-warning"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -452,7 +452,7 @@ function LogPage() {
               placeholder={isAdjustment ? "e.g. Study correction" : "e.g. Study"}
               aria-invalid={Boolean(nameError)}
               aria-describedby={nameError ? "log-main-activity-error" : undefined}
-              className="w-full rounded-lg border border-border bg-background-secondary px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring aria-[invalid=true]:border-destructive"
+              className="w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring aria-[invalid=true]:border-destructive"
             />
             {comboOpen && filteredSuggestions.length > 0 && (
               <ul
@@ -509,7 +509,7 @@ function LogPage() {
               onChange={(e) => setSub(e.target.value)}
               maxLength={120}
               placeholder="e.g. Data Structures"
-              className="w-full rounded-lg border border-border bg-background-secondary px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring"
+              className="w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring"
             />
           </div>
         </div>
@@ -544,7 +544,7 @@ function LogPage() {
               value={date}
               max={today()}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-lg border border-border bg-background-secondary px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring"
+              className="w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring"
             />
           </div>
         </div>
@@ -552,7 +552,7 @@ function LogPage() {
         {/* Daily 24h capacity & remaining available time */}
         <div
           aria-live="polite"
-          className="space-y-2 rounded-xl border border-divider bg-background-secondary p-3.5"
+          className="space-y-2 rounded-2xl border border-border/60 bg-surface/40 p-3.5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-muted-foreground">
@@ -593,7 +593,7 @@ function LogPage() {
         <button
           type="submit"
           disabled={saving || Boolean(durationValidation && !durationValidation.ok)}
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-primary py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-primary py-3 text-sm font-medium text-primary-foreground shadow-glow disabled:cursor-not-allowed disabled:opacity-50"
         >
           {saving ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -606,7 +606,7 @@ function LogPage() {
         </button>
       </form>
 
-      <div className="glass space-y-4 rounded-2xl p-5">
+      <div className="glass rounded-3xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-lg">Recent activities</h2>

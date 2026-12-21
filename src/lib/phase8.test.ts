@@ -50,7 +50,7 @@ describe("Phase 8 — Accessibility audit invariants", () => {
     assert.match(emotions, /<Dialog\s+open=\{Boolean\(active\)\}/);
     assert.match(emotions, /<Dialog\s+open=\{Boolean\(reading\)\}/);
     assert.match(emotions, /htmlFor="emotion-note-input"/);
-    assert.match(emotions, /text-foreground-secondary/);
+    assert.match(emotions, /text-emerald-900 dark:text-emerald-100/);
 
     const tasks = readSrc("src/routes/_authenticated/tasks.tsx");
     assert.match(tasks, /aria-expanded=\{showCompleted\}/);
@@ -62,7 +62,7 @@ describe("Phase 8 — Accessibility audit invariants", () => {
     const css = readSrc("src/styles.css");
     assert.match(css, /:focus-visible/);
     assert.match(css, /scrollbar-gutter:\s*stable/);
-    assert.match(css, /--primary:\s*#79618e/i);
+    assert.match(css, /--primary:\s*oklch\(0\.46/);
 
     const root = readSrc("src/routes/__root.tsx");
     assert.match(root, /notFoundComponent:\s*NotFoundComponent/);

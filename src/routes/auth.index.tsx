@@ -96,31 +96,31 @@ function AuthPage() {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center px-4 py-10">
+    <main className="grid min-h-screen place-items-center px-4">
       <div className="w-full max-w-md">
-        <Link to="/" className="mb-8 flex items-center justify-center gap-2.5">
-          <div className="grid h-10 w-10 place-items-center rounded-xl border border-primary/35 bg-violet-deep/80 text-accent shadow-glow">
-            <Brain className="h-5 w-5" />
+        <Link to="/" className="mb-8 flex items-center justify-center gap-2">
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary shadow-glow">
+            <Brain className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="font-display text-xl font-semibold tracking-tight text-foreground">
+          <span className="font-display text-xl font-semibold">
             FocusFlow<span className="text-primary"> AI</span>
           </span>
         </Link>
 
-        <div className="glass-strong rounded-2xl p-8">
+        <div className="glass-strong rounded-3xl p-8">
           {mode !== "forgot" && (
-            <div className="flex gap-1 rounded-lg border border-divider bg-background-secondary p-1 text-sm">
+            <div className="flex gap-1 rounded-full bg-muted/50 p-1 text-sm">
               <button
                 type="button"
                 onClick={() => setMode("signin")}
-                className={`flex-1 cursor-pointer rounded-md py-2 font-medium transition-colors ${mode === "signin" ? "bg-surface-strong text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground"}`}
+                className={`flex-1 rounded-full py-2 ${mode === "signin" ? "bg-gradient-primary text-primary-foreground" : "text-muted-foreground"}`}
               >
                 Sign in
               </button>
               <button
                 type="button"
                 onClick={() => setMode("signup")}
-                className={`flex-1 cursor-pointer rounded-md py-2 font-medium transition-colors ${mode === "signup" ? "bg-surface-strong text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground"}`}
+                className={`flex-1 rounded-full py-2 ${mode === "signup" ? "bg-gradient-primary text-primary-foreground" : "text-muted-foreground"}`}
               >
                 Create account
               </button>
@@ -128,11 +128,9 @@ function AuthPage() {
           )}
           {mode === "forgot" && (
             <div className="mb-2">
-              <h2 className="font-display text-lg font-semibold text-foreground">
-                Reset your password
-              </h2>
-              <p className="text-sm text-foreground-secondary">
-                Enter your email and we&apos;ll send you a reset link.
+              <h2 className="text-lg font-semibold">Reset your password</h2>
+              <p className="text-sm text-muted-foreground">
+                Enter your email and we'll send you a reset link.
               </p>
             </div>
           )}
@@ -184,7 +182,7 @@ function AuthPage() {
             )}
             <button
               disabled={loading}
-              className="w-full cursor-pointer rounded-lg bg-gradient-primary py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-95 disabled:opacity-60"
+              className="w-full rounded-full bg-gradient-primary py-3 font-medium text-primary-foreground shadow-glow disabled:opacity-60"
             >
               {loading
                 ? "…"
@@ -201,7 +199,7 @@ function AuthPage() {
               <button
                 type="button"
                 onClick={() => setMode("forgot")}
-                className="cursor-pointer text-primary hover:underline"
+                className="text-primary hover:underline"
               >
                 Forgot password?
               </button>
@@ -209,7 +207,7 @@ function AuthPage() {
               <button
                 type="button"
                 onClick={() => setMode("signin")}
-                className="cursor-pointer text-primary hover:underline"
+                className="text-primary hover:underline"
               >
                 Back to sign in
               </button>
@@ -217,7 +215,7 @@ function AuthPage() {
           </div>
 
           <p className="mt-4 text-center text-xs text-muted-foreground">
-            Your activity logs stay isolated to your account with database-level security.
+            By continuing you agree to FocusFlow AI's privacy-first usage of your activity data.
           </p>
         </div>
       </div>
@@ -244,7 +242,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+      <span className="mb-1.5 block text-xs font-medium uppercase tracking-widest text-muted-foreground">
         {label}
       </span>
       <input
@@ -254,7 +252,7 @@ function Field({
         placeholder={placeholder}
         required={required}
         minLength={minLength}
-        className="w-full rounded-lg border border-border bg-background-secondary px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring"
+        className="w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-ring"
       />
     </label>
   );

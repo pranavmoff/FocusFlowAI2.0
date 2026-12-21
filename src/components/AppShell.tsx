@@ -4,7 +4,7 @@ import {
   Brain,
   LayoutDashboard,
   PenLine,
-  FileBarChart2,
+  Sparkles,
   MessageSquare,
   Target,
   LogOut,
@@ -52,7 +52,7 @@ const NAV_GROUPS = [
       { to: "/wrapped", label: "Wrapped", icon: Gift },
       { to: "/timeline", label: "Timeline", icon: GitBranch },
       { to: "/simulator", label: "Simulator", icon: FlaskConical },
-      { to: "/insights", label: "Reports", icon: FileBarChart2 },
+      { to: "/insights", label: "Reports", icon: Sparkles },
     ],
   },
   {
@@ -71,23 +71,11 @@ function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label="Toggle theme"
-      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      className={`grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground ${className}`}
+      title={theme === "dark" ? "Switch to light" : "Switch to dark"}
+      className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border/60 bg-surface/40 text-muted-foreground transition hover:text-foreground ${className}`}
     >
       {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>
-  );
-}
-
-function BrandMark({ size = "md" }: { size?: "sm" | "md" }) {
-  const box = size === "sm" ? "h-8 w-8 rounded-lg" : "h-9 w-9 rounded-xl";
-  const icon = size === "sm" ? "h-4 w-4" : "h-4.5 w-4.5";
-  return (
-    <div
-      className={`grid ${box} shrink-0 place-items-center border border-primary/35 bg-violet-deep/80 text-accent shadow-glow`}
-    >
-      <Brain className={icon} aria-hidden="true" />
-    </div>
   );
 }
 
@@ -107,7 +95,7 @@ function NavList({
         {NAV_GROUPS.map((group, idx) => (
           <div key={group.title ?? `overview-${idx}`} className="space-y-1">
             {group.title && (
-              <p className="px-3 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="px-3 pb-0.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/80">
                 {group.title}
               </p>
             )}
@@ -119,23 +107,14 @@ function NavList({
                   to={to}
                   onClick={onNavigate}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-sm transition-colors ${
+                  className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition ${
                     active
-                      ? "border-primary/35 bg-surface-strong font-medium text-foreground"
-                      : "border-transparent text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-foreground"
+                      ? "bg-gradient-primary font-medium text-primary-foreground shadow-glow"
+                      : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
                   }`}
                 >
-                  <Icon
-                    className={`h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`}
-                    aria-hidden="true"
-                  />
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="flex-1 truncate">{label}</span>
-                  {active && (
-                    <span
-                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                      aria-hidden="true"
-                    />
-                  )}
                 </Link>
               );
             })}
@@ -143,21 +122,18 @@ function NavList({
         ))}
       </nav>
 
-      <div className="mt-4 space-y-2 border-t border-divider pt-3">
+      <div className="mt-4 space-y-2 border-t border-border/50 pt-3">
         <Link
           to="/settings"
           onClick={onNavigate}
           aria-current={profileActive ? "page" : undefined}
-          className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-sm transition-colors ${
+          className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition ${
             profileActive
-              ? "border-primary/35 bg-surface-strong font-medium text-foreground"
-              : "border-transparent text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-foreground"
+              ? "bg-gradient-primary font-medium text-primary-foreground shadow-glow"
+              : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
           }`}
         >
-          <User
-            className={`h-4 w-4 shrink-0 ${profileActive ? "text-primary" : "text-muted-foreground"}`}
-            aria-hidden="true"
-          />
+          <User className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="flex-1 truncate">Settings &amp; Profile</span>
         </Link>
         <div className="flex items-center gap-2">
@@ -165,9 +141,9 @@ function NavList({
           <button
             type="button"
             onClick={signOut}
-            className="flex flex-1 cursor-pointer items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent/70 hover:text-foreground"
+            className="flex flex-1 items-center gap-3 rounded-xl px-3 py-2 text-sm text-muted-foreground transition hover:bg-sidebar-accent hover:text-foreground"
           >
-            <LogOut className="h-4 w-4 text-muted-foreground" aria-hidden="true" /> Sign out
+            <LogOut className="h-4 w-4" aria-hidden="true" /> Sign out
           </button>
         </div>
       </div>
@@ -211,22 +187,22 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen md:grid md:grid-cols-[260px_minmax(0,1fr)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg"
       >
         Skip to main content
       </a>
       {/* Desktop sidebar */}
-      <aside className="hidden border-r border-divider bg-sidebar md:sticky md:top-0 md:block md:h-screen">
+      <aside className="hidden border-r border-border/60 bg-sidebar/60 backdrop-blur md:sticky md:top-0 md:block md:h-screen">
         <div className="flex h-full flex-col">
-          <Link to="/dashboard" className="m-4 mb-2 flex items-center gap-2.5 px-2 py-2">
-            <BrandMark />
+          <Link to="/dashboard" className="m-4 mb-2 flex items-center gap-2 px-2 py-2">
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-primary shadow-glow">
+              <Brain className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
+            </div>
             <div className="min-w-0">
-              <p className="truncate font-display text-base font-semibold leading-tight tracking-tight text-foreground">
+              <p className="truncate font-display text-base font-semibold leading-tight">
                 FocusFlow
               </p>
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-primary">
-                AI 2.0
-              </p>
+              <p className="text-[10px] uppercase tracking-widest text-primary">AI</p>
             </div>
           </Link>
           <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
@@ -236,20 +212,22 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-divider bg-sidebar/95 px-4 py-3 backdrop-blur-sm md:hidden">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-border/60 bg-background/80 px-4 py-3 backdrop-blur md:hidden">
+        <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open menu"
             aria-expanded={drawerOpen}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:text-foreground"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border/60 bg-surface/40 text-muted-foreground transition hover:text-foreground"
           >
             <Menu className="h-5 w-5" />
           </button>
           <Link to="/dashboard" className="flex min-w-0 items-center gap-2">
-            <BrandMark size="sm" />
-            <span className="truncate font-display font-semibold text-foreground">FocusFlow</span>
+            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-primary">
+              <Brain className="h-4 w-4 text-primary-foreground" aria-hidden="true" />
+            </div>
+            <span className="truncate font-display font-semibold">FocusFlow</span>
           </Link>
         </div>
         <ThemeToggle />
@@ -263,36 +241,36 @@ export function AppShell({ children }: { children: ReactNode }) {
         {/* Backdrop */}
         <div
           onClick={() => setDrawerOpen(false)}
-          className={`absolute inset-0 bg-black/65 backdrop-blur-xs transition-opacity duration-200 ${drawerOpen ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-200 ${drawerOpen ? "opacity-100" : "opacity-0"}`}
         />
         {/* Panel */}
         <aside
           role="dialog"
           aria-modal="true"
           aria-label="Navigation"
-          className={`absolute inset-y-0 left-0 flex w-[85vw] max-w-[320px] flex-col border-r border-border bg-sidebar shadow-2xl transition-transform duration-300 ease-out ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}
+          className={`absolute inset-y-0 left-0 flex w-[85vw] max-w-[320px] flex-col border-r border-border/60 bg-sidebar shadow-2xl transition-transform duration-300 ease-out ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}
         >
-          <div className="flex items-center justify-between border-b border-divider px-4 py-3">
+          <div className="flex items-center justify-between border-b border-border/60 px-4 py-3">
             <Link
               to="/dashboard"
               onClick={() => setDrawerOpen(false)}
-              className="flex min-w-0 items-center gap-2.5"
+              className="flex min-w-0 items-center gap-2"
             >
-              <BrandMark />
+              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-primary shadow-glow">
+                <Brain className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
+              </div>
               <div className="min-w-0">
-                <p className="truncate font-display text-base font-semibold leading-tight text-foreground">
+                <p className="truncate font-display text-base font-semibold leading-tight">
                   FocusFlow
                 </p>
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-primary">
-                  AI 2.0
-                </p>
+                <p className="text-[10px] uppercase tracking-widest text-primary">AI</p>
               </div>
             </Link>
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label="Close menu"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border text-muted-foreground hover:text-foreground"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border/60 text-muted-foreground hover:text-foreground"
             >
               <X className="h-4 w-4" />
             </button>

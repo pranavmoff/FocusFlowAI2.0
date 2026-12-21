@@ -28,7 +28,7 @@ export function cardFilename(kind: string, label: string, ext = "png") {
   return `FocusFlow_${kind}_${slugify(label)}.${ext}`;
 }
 
-export async function downloadElementAsPng(el: HTMLElement, filename: string, bg = "#100D18") {
+export async function downloadElementAsPng(el: HTMLElement, filename: string, bg = "#0f1729") {
   try {
     const { default: html2canvas } = await import("html2canvas-pro");
     const canvas = await html2canvas(el, { backgroundColor: bg, scale: 2, useCORS: true });
@@ -51,7 +51,7 @@ export async function downloadElementAsPdf(el: HTMLElement, filename: string) {
       import("html2canvas-pro"),
       import("jspdf"),
     ]);
-    const canvas = await html2canvas(el, { backgroundColor: "#100D18", scale: 2, useCORS: true });
+    const canvas = await html2canvas(el, { backgroundColor: "#0f1729", scale: 2, useCORS: true });
     const imgData = canvas.toDataURL("image/png");
     const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
     const pageW = pdf.internal.pageSize.getWidth();
